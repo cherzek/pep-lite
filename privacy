@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Pep Lite (by Rally)</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+    }
+    * { box-sizing: border-box; font-family: 'Google Sans', Roboto, Arial, sans-serif; }
+    body { margin: 0; padding: 24px 16px; background: var(--bg); color: var(--text); line-height: 1.6; display: flex; flex-direction: column; align-items: center; }
+    .container { width: 100%; max-width: 720px; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    .brand { font-size: 14px; font-weight: 700; color: var(--primary); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 6px; }
+    h1 { margin: 0 0 8px 0; font-size: 26px; }
+    .updated { font-size: 13px; color: var(--muted); margin-bottom: 24px; border-bottom: 1px solid var(--border); padding-bottom: 16px; }
+    h2 { font-size: 18px; margin-top: 24px; margin-bottom: 8px; color: var(--text); }
+    p, li { font-size: 14px; color: #3c4043; }
+    ul { padding-left: 20px; }
+    li { margin-bottom: 6px; }
+    .highlight { background: #e8f0fe; border-left: 4px solid var(--primary); padding: 12px 16px; border-radius: 6px; font-size: 14px; margin: 16px 0; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 24px; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand">📣 Pep Lite by Rally</div>
+    <h1>Privacy Policy</h1>
+    <div class="updated">Effective Date: December 10, 2026</div>
+
+    <div class="highlight">
+      <strong>Core Privacy Commitment:</strong> Pep Lite operates on a decentralized, teacher-owned architecture. All classroom rosters, point transactions, and reward menus remain exclusively inside the educator's own Google Sheet. Pep Lite does not maintain an external student database or sell, rent, or share user data.
+    </div>
+
+    <h2>1. Information We Access & How It Is Stored</h2>
+    <p>Pep Lite consists of a Google Sheets Add-on and companion web interfaces hosted on GitHub Pages:</p>
+    <ul>
+      <li><strong>Educator Google Sheets Data:</strong> When an educator runs the Add-on inside Google Sheets, the script formats tabs (<code>Settings</code>, <code>Roster</code>, <code>Point_Log</code>, <code>Rewards_Menu</code>, and <code>Pending_Requests</code>) and computes point balances within that spreadsheet.</li>
+      <li><strong>Zero External Storage:</strong> No student names, point logs, or classroom records are copied to external databases or third-party servers. Data is read and written directly to the educator's Google Sheet in real time.</li>
+      <li><strong>No Student Google Sign-In Required:</strong> Students authenticate using educator-assigned Roster IDs and PINs rather than personal or school Google OAuth credentials, preventing third-party OAuth tracking.</li>
+    </ul>
+
+    <h2>2. Google API Services User Data Policy Compliance</h2>
+    <p>Pep Lite's use and transfer to any other app of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements:</p>
+    <ul>
+      <li>Google Sheets and Google Drive permissions are used strictly to initialize the spreadsheet structure and synchronize point awards or reward redemptions requested by authorized users of that sheet.</li>
+      <li>User data is never used for advertising, marketing, behavioral profiling, or training artificial intelligence/machine learning models.</li>
+    </ul>
+
+    <h2>3. Data Retention & Educator Control</h2>
+    <p>Because all records live inside the educator's Google Drive spreadsheet, the educator retains 100% ownership and control. Educators can edit, export, revoke link sharing, or permanently delete their spreadsheet at any time directly within Google Drive.</p>
+
+    <h2>4. Student Privacy (FERPA & EdLaw 2-d Alignment)</h2>
+    <p>Pep Lite is designed for K–12 classroom use without requiring student email addresses, government/district student IDs, or sensitive personal records. Educators are encouraged to use first names, last initials, and randomly generated 4-digit PINs in their roster tab.</p>
+
+    <h2>5. Contact</h2>
+    <p>For questions, support, or data privacy inquiries regarding Pep Lite, contact the developer at: <strong>cherzek@gmail.com</strong> (or via <a href="https://cherzek.github.io" target="_blank" rel="noopener">cherzek.github.io</a>).</p>
+  </div>
+
+  <footer>© 2026 Charles Herzek. All rights reserved. • Pep Lite by Rally</footer>
+</body>
+</html>
