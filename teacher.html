@@ -1,1 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pep Lite — Teacher Portal</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --accent: #f4b400;
+      --success: #1e8e3e;
+      --danger: #d93025;
+      --bg: #f8f9fa;
+      --card: #ffffff;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+    }
+    * { box-sizing: border-box; font-family: 'Google Sans', Roboto, Arial, sans-serif; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    .container { width: 100%; max-width: 520px; flex: 1; }
+    
+    .brand-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .brand-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; background: #fef7e0; color: #b06000; padding: 3px 7px; border-radius: 6px; letter-spacing: 0.5px; }
 
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+    h2 { margin: 0 0 12px 0; font-size: 17px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    input, select { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 6px; font-size: 14px; margin-bottom: 12px; }
+    .btn { width: 100%; padding: 11px; background: var(--primary); color: white; border: none; border-radius: 6px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn:disabled { background: #ccc; cursor: not-allowed; }
+    
+    .tabs { display: flex; gap: 6px; margin-bottom: 14px; background: var(--card); padding: 6px; border-radius: 8px; border: 1px solid var(--border); }
+    .tab { flex: 1; padding: 8px; border: none; background: transparent; cursor: pointer; font-weight: 600; color: var(--muted); border-radius: 6px; font-size: 13px; }
+    .tab.active { background: #e8f0fe; color: var(--primary); }
+    .badge { background: var(--danger); color: white; border-radius: 10px; padding: 1px 6px; font-size: 11px; margin-left: 4px; }
+    
+    .student-list { max-height: 220px; overflow-y: auto; border: 1px solid var(--border); border-radius: 6px; padding: 4px; }
+    .student-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 10px; border-radius: 4px; cursor: pointer; }
+    .student-item:hover { background: #f1f3f4; }
+    .student-item.selected { background: #e8f0fe; font-weight: 600; }
+    .student-bal { font-size: 12px; font-weight: 600; color: var(--success); background: #e6f4ea; padding: 2px 6px; border-radius: 4px; }
+    
+    .point-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+    .pt-btn { padding: 10px; border: 1px solid var(--border); border-radius: 6px; background: white; font-weight: 700; cursor: pointer; }
+    .pt-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+    .pt-btn.neg.active { background: var(--danger); border-color: var(--danger); }
+    
+    .req-card { border-left: 4px solid var(--primary); }
+    .req-card.redeem { border-left-color: var(--accent); }
+    .req-actions { display: flex; gap: 8px; margin-top: 10px; }
+    .btn-sm { flex: 1; padding: 8px; border: none; border-radius: 6px; font-weight: 600; color: white; cursor: pointer; }
+    
+    .store-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f3f4; }
+    .store-item:last-child { border-bottom: none; }
+    .stock-pill { padding: 5px 10px; border-radius: 12px; font-size: 12px; font-weight: 600; border: none; cursor: pointer; }
+    
+    footer { text-align: center; font-size: 11px; color: var(--muted); padding: 16px 0 6px 0; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #323232; color: white; padding: 10px 18px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-bar">
+      <div class="brand-title">📣 Pep Lite <span class="brand-tag">by Rally</span></div>
+      <button id="logout-btn" class="hidden" onclick="logout()" style="background:none;border:none;color:#5f6368;font-size:12px;cursor:pointer;font-weight:600;">Sign Out</button>
+    </div>
+
+    <!-- LOGIN GATE -->
+    <div id="login-view" class="card">
+      <h2>🔐 Pep Lite Teacher Sign-In</h2>
+      <label>Your Display Name (Logged in Point History)</label>
+      <input type="text" id="teacher-name" placeholder="e.g., Mr. Herzek">
+      <label>Teacher PIN (From Settings Tab)</label>
+      <input type="password" id="teacher-pin" placeholder="4-digit PIN">
+      <button class="btn" id="login-btn" onclick="unlockPortal()">Unlock Pep Lite</button>
+    </div>
+
+    <!-- MAIN APP -->
+    <div id="app-view" class="hidden">
+      <div id="class-title" style="font-size:13px;color:#5f6368;margin-bottom:10px;font-weight:600;"></div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('award', this)">Award</button>
+        <button class="tab" onclick="switchTab('queue', this)">Queue <span id="queue-badge" class="badge hidden">0</span></button>
+        <button class="tab" onclick="switchTab('store', this)">Store</button>
+      </div>
+
+      <!-- AWARD TAB -->
+      <div id="tab-award">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+            <label style="margin:0;">1. Select Students (<span id="sel-count">0</span>)</label>
+            <div style="font-size:12px;">
+              <a href="#" onclick="selectAll(true);return false;" style="color:#1a73e8;text-decoration:none;font-weight:600;">All</a> | 
+              <a href="#" onclick="selectAll(false);return false;" style="color:#1a73e8;text-decoration:none;font-weight:600;">Clear</a>
+            </div>
+          </div>
+          <input type="text" id="search-box" placeholder="Filter by name..." onkeyup="filterStudents()">
+          <div id="student-list" class="student-list"></div>
+        </div>
+
+        <div class="card">
+          <label>2. Point Value</label>
+          <div class="point-grid">
+            <button class="pt-btn active" onclick="setPoints(1, this)">+1</button>
+            <button class="pt-btn" onclick="setPoints(2, this)">+2</button>
+            <button class="pt-btn" onclick="setPoints(5, this)">+5</button>
+            <button class="pt-btn neg" onclick="setPoints(-1, this)">-1</button>
+          </div>
+          <label>3. Behavior / Category</label>
+          <select id="category-select">
+            <option value="Active Participation">Active Participation</option>
+            <option value="Peer Collaboration">Peer Collaboration</option>
+            <option value="On-Task Focus">On-Task Focus</option>
+            <option value="Helping the Classroom">Helping the Classroom</option>
+            <option value="Growth Mindset">Growth Mindset</option>
+            <option value="Off-Task / Redirect">Off-Task / Redirect (-)</option>
+          </select>
+          <button id="submit-btn" class="btn" onclick="submitAward()">Award Pep Points</button>
+        </div>
+      </div>
+
+      <!-- QUEUE TAB -->
+      <div id="tab-queue" class="hidden">
+        <div id="queue-list"></div>
+      </div>
+
+      <!-- STORE TAB -->
+      <div id="tab-store" class="hidden">
+        <div class="card">
+          <label>Add New Student Reward</label>
+          <input type="text" id="rew-name" placeholder="Reward Name (e.g., Homework Pass)">
+          <input type="number" id="rew-cost" placeholder="Point Cost (e.g., 15)" min="1">
+          <input type="text" id="rew-desc" placeholder="Short description (optional)">
+          <button id="add-rew-btn" class="btn" onclick="createReward()">+ Add to Store</button>
+        </div>
+        <div class="card">
+          <label>Store Inventory (Click to Toggle)</label>
+          <div id="store-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Charles Herzek. All rights reserved. • Pep Lite by Rally</footer>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbwPsjtqF_qjgwwv3OrqPMZgzvylEwEOHBNb64B5L9ocl2V6N-iECIStsY_R6PE4Nv6b/exec';
+    const sheetId = new URLSearchParams(window.location.search).get('id');
+    let sessionPin = localStorage.getItem('peplite_pin_' + sheetId) || '';
+    let teacherName = localStorage.getItem('peplite_actor_' + sheetId) || '';
+    let allStudents = [];
+    let selectedIds = new Set();
+    let currentPoints = 1;
+
+    window.onload = () => {
+      if (!sheetId) return showToast('Missing ?id= parameter in URL.');
+      if (sessionPin) {
+        document.getElementById('teacher-pin').value = sessionPin;
+        document.getElementById('teacher-name').value = teacherName;
+        unlockPortal();
+      }
+    };
+
+    async function apiCall(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ sheetId, pin: sessionPin, actor: teacherName, ...payload })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      return json.data;
+    }
+
+    async function unlockPortal() {
+      const pinInput = document.getElementById('teacher-pin').value.trim();
+      const nameInput = document.getElementById('teacher-name').value.trim() || 'Co-Teacher';
+      if (!pinInput) return showToast('Enter your Teacher PIN.');
+
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true; btn.innerText = 'Verifying...';
+
+      try {
+        sessionPin = pinInput;
+        teacherName = nameInput;
+        const data = await apiCall({ action: 'getTeacherData' });
+        localStorage.setItem('peplite_pin_' + sheetId, sessionPin);
+        localStorage.setItem('peplite_actor_' + sheetId, teacherName);
+
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-view').classList.remove('hidden');
+        document.getElementById('logout-btn').classList.remove('hidden');
+        document.getElementById('class-title').innerText = 'Classroom: ' + data.className;
+        renderAll(data);
+      } catch (e) {
+        showToast(e.message);
+        localStorage.removeItem('peplite_pin_' + sheetId);
+      } finally {
+        btn.disabled = false; btn.innerText = 'Unlock Pep Lite';
+      }
+    }
+
+    async function refreshData() {
+      const data = await apiCall({ action: 'getTeacherData' });
+      renderAll(data);
+    }
+
+    function renderAll(data) {
+      allStudents = data.students;
+      filterStudents();
+      renderQueue(data.pending);
+      renderStore(data.rewards);
+    }
+
+    function renderStudents(list) {
+      const container = document.getElementById('student-list');
+      if (!list.length) {
+        container.innerHTML = '<div style="padding:10px;color:#5f6368;font-size:13px;">No students found in Roster tab.</div>';
+        return;
+      }
+      container.innerHTML = list.map(s => `
+        <div class="student-item ${selectedIds.has(s.id) ? 'selected' : ''}" onclick="toggleStudent('${s.id}')">
+          <span>${s.name}</span>
+          <span class="student-bal">${s.balance} pts</span>
+        </div>
+      `).join('');
+      document.getElementById('sel-count').innerText = selectedIds.size;
+    }
+
+    function toggleStudent(id) {
+      if (selectedIds.has(id)) selectedIds.delete(id);
+      else selectedIds.add(id);
+      filterStudents();
+    }
+
+    function selectAll(flag) {
+      if (flag) allStudents.forEach(s => selectedIds.add(s.id));
+      else selectedIds.clear();
+      filterStudents();
+    }
+
+    function filterStudents() {
+      const q = document.getElementById('search-box').value.toLowerCase();
+      renderStudents(allStudents.filter(s => s.name.toLowerCase().includes(q)));
+    }
+
+    function setPoints(val, btn) {
+      currentPoints = val;
+      document.querySelectorAll('.pt-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    async function submitAward() {
+      if (!selectedIds.size) return showToast('Select at least one student.');
+      const btn = document.getElementById('submit-btn');
+      btn.disabled = true; btn.innerText = 'Saving...';
+      try {
+        const res = await apiCall({
+          action: 'awardPoints',
+          studentIds: Array.from(selectedIds),
+          points: currentPoints,
+          category: document.getElementById('category-select').value
+        });
+        showToast(`Logged ${currentPoints > 0 ? '+' : ''}${currentPoints} pts for ${res.count} student(s)!`);
+        selectedIds.clear();
+        await refreshData();
+      } catch (e) { showToast(e.message); }
+      finally { btn.disabled = false; btn.innerText = 'Award Pep Points'; }
+    }
+
+    function renderQueue(pending) {
+      const badge = document.getElementById('queue-badge');
+      badge.innerText = pending.length;
+      badge.classList.toggle('hidden', pending.length === 0);
+
+      const container = document.getElementById('queue-list');
+      if (!pending.length) {
+        container.innerHTML = '<div class="card" style="text-align:center;color:#5f6368;">No pending student requests.</div>';
+        return;
+      }
+      container.innerHTML = pending.map(r => `
+        <div class="card req-card ${r.type === 'Redeem' ? 'redeem' : ''}">
+          <div style="display:flex;justify-content:space-between;font-weight:600;">
+            <span>${r.studentName}</span>
+            <span>${r.type === 'Redeem' ? '-' : '+'}${r.points} pts</span>
+          </div>
+          <div style="font-size:13px;color:#5f6368;margin:4px 0;">${r.type}: ${r.details}</div>
+          <div style="font-size:11px;color:#80868b;">${r.timestamp}</div>
+          <div class="req-actions">
+            <button class="btn-sm" style="background:#1e8e3e;" onclick="handleDecision(${r.rowNum}, 'Approved')">Approve</button>
+            <button class="btn-sm" style="background:#d93025;" onclick="handleDecision(${r.rowNum}, 'Denied')">Deny</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function handleDecision(rowNum, decision) {
+      try {
+        await apiCall({ action: 'processRequest', rowNum, decision });
+        showToast(`Request ${decision.toLowerCase()}.`);
+        await refreshData();
+      } catch (e) { showToast(e.message); }
+    }
+
+    function renderStore(rewards) {
+      const container = document.getElementById('store-list');
+      if (!rewards.length) {
+        container.innerHTML = '<div style="color:#5f6368;font-size:13px;">No rewards in store yet.</div>';
+        return;
+      }
+      container.innerHTML = rewards.map(r => `
+        <div class="store-item">
+          <div>
+            <div style="font-weight:600;">${r.name} (${r.cost} pts)</div>
+            <div style="font-size:12px;color:#5f6368;">${r.desc || ''}</div>
+          </div>
+          <button class="stock-pill" style="background:${r.inStock ? '#e6f4ea' : '#fce8e6'};color:${r.inStock ? '#1e8e3e' : '#d93025'};"
+            onclick="toggleStock(${r.rowNum}, ${!r.inStock})">${r.inStock ? 'In Stock' : 'Hidden'}</button>
+        </div>
+      `).join('');
+    }
+
+    async function createReward() {
+      const name = document.getElementById('rew-name').value.trim();
+      const cost = document.getElementById('rew-cost').value;
+      const desc = document.getElementById('rew-desc').value.trim();
+      if (!name || !cost) return showToast('Enter name and point cost.');
+      try {
+        await apiCall({ action: 'addReward', name, cost, desc });
+        showToast(`Added "${name}"!`);
+        document.getElementById('rew-name').value = '';
+        document.getElementById('rew-cost').value = '';
+        document.getElementById('rew-desc').value = '';
+        await refreshData();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function toggleStock(rowNum, newStatus) {
+      try {
+        await apiCall({ action: 'toggleStock', rowNum, newStatus });
+        await refreshData();
+      } catch (e) { showToast(e.message); }
+    }
+
+    function switchTab(tab, btn) {
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      btn.classList.add('active');
+      ['award', 'queue', 'store'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
+    }
+
+    function logout() {
+      localStorage.removeItem('peplite_pin_' + sheetId);
+      location.reload();
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3000);
+    }
+  </script>
+</body>
+</html>
