@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pep Lite — Student Portal</title>
+  <style>
+    :root {
+      --primary: #1a73e8;
+      --accent: #f4b400;
+      --success: #1e8e3e;
+      --danger: #d93025;
+      --bg: #f0f4f9;
+      --card: #ffffff;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+    }
+    * { box-sizing: border-box; font-family: 'Google Sans', Roboto, Arial, sans-serif; }
+    body { margin: 0; padding: 16px; background: var(--bg); color: var(--text); display: flex; flex-direction: column; align-items: center; min-height: 100vh; }
+    .container { width: 100%; max-width: 540px; flex: 1; }
+    
+    .brand-bar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .brand-title { font-size: 18px; font-weight: 700; display: flex; align-items: center; gap: 6px; }
+    .brand-tag { font-size: 10px; font-weight: 700; text-transform: uppercase; background: #fef7e0; color: #b06000; padding: 3px 7px; border-radius: 6px; letter-spacing: 0.5px; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    label { display: block; font-weight: 600; margin-bottom: 6px; font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    input, select, textarea { width: 100%; padding: 10px; border: 1px solid var(--border); border-radius: 8px; font-size: 14px; margin-bottom: 12px; }
+    .btn { width: 100%; padding: 12px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer; }
+    .btn:disabled { background: #ccc; }
+    
+    .header-card { background: var(--primary); color: white; border-radius: 12px; padding: 20px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 2px 6px rgba(26,115,232,0.22); }
+    .balance-box { text-align: right; background: rgba(255,255,255,0.18); padding: 10px 16px; border-radius: 10px; }
+    .balance-num { font-size: 28px; font-weight: 700; line-height: 1.1; }
+    
+    .nav-tabs { display: flex; gap: 6px; background: var(--card); padding: 6px; border-radius: 10px; border: 1px solid var(--border); margin-bottom: 14px; }
+    .nav-btn { flex: 1; padding: 9px; border: none; background: transparent; border-radius: 7px; font-weight: 600; color: var(--muted); cursor: pointer; font-size: 13px; }
+    .nav-btn.active { background: #e8f0fe; color: var(--primary); }
+    
+    .reward-item { display: flex; justify-content: space-between; align-items: center; padding: 12px; border: 1px solid var(--border); border-radius: 8px; margin-bottom: 10px; }
+    .btn-redeem { padding: 8px 14px; background: var(--primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-redeem:disabled { background: #e8eaed; color: #9aa0a6; cursor: not-allowed; }
+    
+    .hist-item { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid #f1f3f4; }
+    .hist-item:last-child { border-bottom: none; }
+    .pill-pending { background: #fef7e0; color: #b06000; padding: 2px 6px; border-radius: 4px; font-weight: 600; font-size: 10px; margin-left: 6px; }
+    
+    .lb-row { display: flex; justify-content: space-between; padding: 8px 10px; border-radius: 8px; margin-bottom: 6px; background: #f8f9fa; }
+    .lb-row.me { background: #e8f0fe; border: 1px solid #d2e3fc; font-weight: 600; }
+    
+    footer { text-align: center; font-size: 11px; color: var(--muted); padding: 16px 0 6px 0; }
+    .toast { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); background: #323232; color: white; padding: 10px 18px; border-radius: 8px; font-size: 13px; display: none; z-index: 99; }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="brand-bar">
+      <div class="brand-title">📣 Pep Lite <span class="brand-tag">by Rally</span></div>
+    </div>
+
+    <!-- STUDENT LOGIN GATE -->
+    <div id="login-view" class="card">
+      <h2 id="login-title" style="margin-top:0;font-size:18px;">Pep Lite Student Sign-In</h2>
+      <label>Select Your Name</label>
+      <select id="student-select"><option value="">Loading class roster...</option></select>
+      <label>Your Student PIN</label>
+      <input type="password" id="student-pin" maxlength="6" placeholder="Enter PIN">
+      <button class="btn" id="login-btn" onclick="studentLogin()">Open My Pep Account</button>
+    </div>
+
+    <!-- STUDENT PORTAL -->
+    <div id="portal-view" class="hidden">
+      <div class="header-card">
+        <div>
+          <div style="font-size:11px;opacity:0.85;letter-spacing:0.4px;">PEP LITE STUDENT PORTAL</div>
+          <div id="student-name" style="font-size:20px;font-weight:700;margin-top:4px;"></div>
+          <button onclick="logout()" style="background:none;border:none;color:white;opacity:0.85;padding:0;font-size:12px;cursor:pointer;margin-top:4px;text-decoration:underline;">Switch Student</button>
+        </div>
+        <div class="balance-box">
+          <div style="font-size:11px;text-transform:uppercase;">Balance</div>
+          <div id="student-balance" class="balance-num">--</div>
+        </div>
+      </div>
+
+      <div class="nav-tabs">
+        <button class="nav-btn active" onclick="switchView('store', this)">🎁 Store</button>
+        <button class="nav-btn" onclick="switchView('claim', this)">🙋 Request Points</button>
+        <button class="nav-btn" onclick="switchView('activity', this)">📊 History & Top 5</button>
+      </div>
+
+      <div id="view-store" class="card">
+        <h3 style="margin-top:0;font-size:16px;">Available Rewards</h3>
+        <div id="rewards-list"></div>
+      </div>
+
+      <div id="view-claim" class="card hidden">
+        <h3 style="margin-top:0;font-size:16px;">Request Earned Points</h3>
+        <select id="claim-reason">
+          <option value="Helped a Classmate|1">Helped a Classmate (+1 pt)</option>
+          <option value="Classroom Leadership|2">Classroom Leadership (+2 pts)</option>
+          <option value="Completed Challenge Problem|2">Completed Challenge Problem (+2 pts)</option>
+          <option value="Other Positive Contribution|1">Other Positive Contribution (+1 pt)</option>
+        </select>
+        <textarea id="claim-note" rows="3" placeholder="Briefly describe what you did..."></textarea>
+        <button id="claim-btn" class="btn" style="background:#1e8e3e;" onclick="submitClaim()">Submit Point Request</button>
+      </div>
+
+      <div id="view-activity" class="hidden">
+        <div class="card">
+          <h3 style="margin-top:0;font-size:16px;">🏆 Top 5 Point Earners</h3>
+          <div id="leaderboard-list"></div>
+        </div>
+        <div class="card">
+          <h3 style="margin-top:0;font-size:16px;">Recent Point Activity</h3>
+          <div id="history-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>© 2026 Charles Herzek. All rights reserved. • Pep Lite by Rally</footer>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_URL = 'YOUR_CENTRAL_APPS_SCRIPT_EXEC_URL';
+    const sheetId = new URLSearchParams(window.location.search).get('id');
+    let activeStudentId = '';
+    let activePin = '';
+    let currentBalance = 0;
+
+    window.onload = async () => {
+      if (!sheetId) return showToast('Missing ?id= parameter in URL.');
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ sheetId, action: 'getStudentRosterList' })
+        });
+        const json = await res.json();
+        if (!json.ok) throw new Error(json.error);
+
+        document.getElementById('login-title').innerText = json.data.className + ' — Sign-In';
+        const sel = document.getElementById('student-select');
+        sel.innerHTML = '<option value="">-- Choose your name --</option>' +
+          json.data.students.map(s => `<option value="${s.id}">${s.displayName}</option>`).join('');
+      } catch (e) { showToast('Could not load roster: ' + e.message); }
+    };
+
+    async function apiCall(payload) {
+      const res = await fetch(API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify({ sheetId, studentId: activeStudentId, pin: activePin, ...payload })
+      });
+      const json = await res.json();
+      if (!json.ok) throw new Error(json.error);
+      return json.data;
+    }
+
+    async function studentLogin() {
+      const sid = document.getElementById('student-select').value;
+      const pin = document.getElementById('student-pin').value.trim();
+      if (!sid || !pin) return showToast('Select your name and enter your PIN.');
+
+      const btn = document.getElementById('login-btn');
+      btn.disabled = true; btn.innerText = 'Signing in...';
+
+      try {
+        activeStudentId = sid;
+        activePin = pin;
+        const data = await apiCall({ action: 'getStudentPortal' });
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('portal-view').classList.remove('hidden');
+        renderPortal(data);
+      } catch (e) { showToast(e.message); }
+      finally { btn.disabled = false; btn.innerText = 'Open My Pep Account'; }
+    }
+
+    async function refreshPortal() {
+      const data = await apiCall({ action: 'getStudentPortal' });
+      renderPortal(data);
+    }
+
+    function renderPortal(data) {
+      currentBalance = data.student.balance;
+      document.getElementById('student-name').innerText = data.student.name;
+      document.getElementById('student-balance').innerText = currentBalance;
+
+      const rewContainer = document.getElementById('rewards-list');
+      rewContainer.innerHTML = data.rewards.length ? data.rewards.map(r => `
+        <div class="reward-item">
+          <div>
+            <div style="font-weight:600;">${r.name}</div>
+            <div style="font-size:12px;color:#5f6368;">${r.desc || ''}</div>
+          </div>
+          <button class="btn-redeem" ${currentBalance >= r.cost ? '' : 'disabled'}
+            onclick="redeemReward('${r.name.replace(/'/g, "\\'")}', ${r.cost})">${r.cost} pts</button>
+        </div>
+      `).join('') : '<p style="color:#5f6368;font-size:13px;">No rewards available right now.</p>';
+
+      const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
+      document.getElementById('leaderboard-list').innerHTML = data.leaderboard.length ? data.leaderboard.map((item, idx) => `
+        <div class="lb-row ${item.id === activeStudentId ? 'me' : ''}">
+          <span><strong>${medals[idx] || (idx+1)+'.'}</strong> ${item.displayName}</span>
+          <span style="font-weight:700;color:#1a73e8;">${item.earned} pts</span>
+        </div>
+      `).join('') : '<p style="color:#5f6368;font-size:13px;">No points logged yet.</p>';
+
+      document.getElementById('history-list').innerHTML = data.history.length ? data.history.map(tx => `
+        <div class="hist-item">
+          <div>
+            <div style="font-size:13px;font-weight:500;">${tx.label}${tx.status === 'Pending' ? '<span class="pill-pending">Pending</span>' : ''}</div>
+            <div style="font-size:11px;color:#5f6368;">${tx.date}</div>
+          </div>
+          <div style="font-weight:700;color:${tx.points >= 0 ? '#1e8e3e' : '#d93025'};">${tx.points >= 0 ? '+' : ''}${tx.points}</div>
+        </div>
+      `).join('') : '<p style="color:#5f6368;font-size:13px;">No point activity yet.</p>';
+    }
+
+    async function redeemReward(itemName, cost) {
+      if (!confirm(`Request "${itemName}" for ${cost} points?`)) return;
+      try {
+        await apiCall({ action: 'submitStudentRequest', type: 'Redeem', details: itemName, points: cost });
+        showToast('Redemption request sent to your teachers!');
+        await refreshPortal();
+      } catch (e) { showToast(e.message); }
+    }
+
+    async function submitClaim() {
+      const [reason, pts] = document.getElementById('claim-reason').value.split('|');
+      const note = document.getElementById('claim-note').value.trim();
+      if (!note) return showToast('Please describe what you did first.');
+      try {
+        await apiCall({ action: 'submitStudentRequest', type: 'Claim', details: `${reason} — "${note}"`, points: Number(pts) });
+        showToast('Point request submitted!');
+        document.getElementById('claim-note').value = '';
+        await refreshPortal();
+      } catch (e) { showToast(e.message); }
+    }
+
+    function switchView(view, btn) {
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      ['store', 'claim', 'activity'].forEach(v => document.getElementById('view-' + v).classList.toggle('hidden', v !== view));
+    }
+
+    function logout() { location.reload(); }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg; t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3500);
+    }
+  </script>
+</body>
+</html>
