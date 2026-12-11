@@ -39,7 +39,6 @@
       min-height: 100vh;
     }
 
-    /* Floating Sticky Header (Portfolio Style) */
     .floating-header {
       position: sticky;
       top: 0;
@@ -99,6 +98,12 @@
       letter-spacing: 0.4px;
     }
 
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .btn-ghost {
       background: transparent;
       border: 1px solid var(--border);
@@ -116,7 +121,6 @@
       color: var(--text);
     }
 
-    /* Main Layout */
     .main-wrapper {
       width: 100%;
       max-width: 680px;
@@ -125,7 +129,6 @@
       flex: 1;
     }
 
-    /* Google Classroom Hero Banner */
     .hero-banner {
       background: linear-gradient(135deg, #4285F4 0%, #1a73e8 100%);
       color: white;
@@ -200,7 +203,6 @@
       margin-top: 2px;
     }
 
-    /* Google Classroom Cards */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -211,10 +213,7 @@
       transition: box-shadow 0.2s ease;
     }
 
-    .card:hover {
-      box-shadow: var(--shadow-md);
-    }
-
+    .card:hover { box-shadow: var(--shadow-md); }
     .card-accent-blue { border-top: 4px solid var(--blue); }
     .card-accent-green { border-top: 4px solid var(--green); }
     .card-accent-yellow { border-top: 4px solid var(--yellow); }
@@ -273,7 +272,6 @@
       cursor: not-allowed;
     }
 
-    /* Segmented Navigation Tabs */
     .nav-tabs {
       display: flex;
       gap: 6px;
@@ -304,7 +302,6 @@
       color: var(--blue-dark);
     }
 
-    /* Rewards Grid */
     .reward-item {
       display: flex;
       justify-content: space-between;
@@ -340,7 +337,6 @@
       cursor: not-allowed;
     }
 
-    /* Activity & Leaderboard */
     .hist-item {
       display: flex;
       justify-content: space-between;
@@ -381,7 +377,6 @@
       color: var(--blue-dark);
     }
 
-    /* Portfolio Footer */
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -421,7 +416,6 @@
 </head>
 <body id="top">
 
-  <!-- FLOATING HEADER -->
   <header class="floating-header">
     <div class="header-inner">
       <a href="#top" class="brand-link">
@@ -429,7 +423,10 @@
         <span class="brand-name">Pep Lite</span>
         <span class="brand-badge">by Rally</span>
       </a>
-      <button id="switch-student-btn" class="btn-ghost hidden" onclick="logout()">Switch Student</button>
+      <div class="header-actions">
+        <button id="refresh-btn" class="btn-ghost hidden" onclick="manualRefresh()">↻ Refresh</button>
+        <button id="switch-student-btn" class="btn-ghost hidden" onclick="logout()">Switch Student</button>
+      </div>
     </div>
   </header>
 
@@ -543,12 +540,13 @@
 
     let activeStudentId = '';
     let activePin = '';
-    let currentBalance = 0;
+    let portalState = null;
+    let inFlightMutations = 0;
+    let pollTimer = null;
 
     window.onload = async () => {
       if (!sheetId) return showToast('Missing ?id= parameter in URL.');
 
-      // If arriving via a personalized Magic Link, scrub credentials from address bar and sign in directly
       if (magicSid && magicPin) {
         const cleanUrl = `${window.location.pathname}?id=${encodeURIComponent(sheetId)}`;
         window.history.replaceState({}, document.title, cleanUrl);
@@ -558,7 +556,6 @@
         return;
       }
 
-      // Otherwise load the First-Name / Last-Initial dropdown
       try {
         const res = await fetch(API_URL, {
           method: 'POST',
@@ -602,22 +599,58 @@
 
       try {
         const data = await apiCall({ action: 'getStudentPortal' });
-        document.getElementById('login-view').classList.add('hidden');
-        document.getElementById('switch-student-btn').classList.remove('hidden');
-
-        if (data.mustChangePin) {
-          document.getElementById('claim-student-name').innerText = data.student.name;
-          document.getElementById('claim-pin-view').classList.remove('hidden');
-        } else {
-          document.getElementById('claim-pin-view').classList.add('hidden');
-          document.getElementById('portal-view').classList.remove('hidden');
-          renderPortal(data);
-        }
+        applyPortalResponse(data);
       } catch (e) {
         showToast(e.message);
         document.getElementById('login-view').classList.remove('hidden');
       } finally {
         if (btn) { btn.disabled = false; btn.innerText = 'Open My Pep Account'; }
+      }
+    }
+
+    function applyPortalResponse(data) {
+      document.getElementById('login-view').classList.add('hidden');
+      document.getElementById('switch-student-btn').classList.remove('hidden');
+
+      if (data.mustChangePin) {
+        document.getElementById('claim-student-name').innerText = data.student.name;
+        document.getElementById('claim-pin-view').classList.remove('hidden');
+      } else {
+        document.getElementById('claim-pin-view').classList.add('hidden');
+        document.getElementById('portal-view').classList.remove('hidden');
+        document.getElementById('refresh-btn').classList.remove('hidden');
+        renderPortal(data);
+        startSafeStudentPolling();
+      }
+    }
+
+    /**
+     * Safe 20-second background sync so teacher awards appear automatically
+     */
+    function startSafeStudentPolling() {
+      if (pollTimer) clearInterval(pollTimer);
+      pollTimer = setInterval(async () => {
+        if (document.hidden || inFlightMutations > 0) return;
+        try {
+          const freshData = await apiCall({ action: 'getStudentPortal' });
+          if (inFlightMutations === 0 && !freshData.mustChangePin) {
+            renderPortal(freshData);
+          }
+        } catch (e) {}
+      }, 20000);
+    }
+
+    async function manualRefresh() {
+      const btn = document.getElementById('refresh-btn');
+      btn.disabled = true; btn.innerText = 'Syncing...';
+      try {
+        const freshData = await apiCall({ action: 'getStudentPortal' });
+        renderPortal(freshData);
+        showToast('Balance synced!');
+      } catch (e) {
+        showToast(e.message);
+      } finally {
+        btn.disabled = false; btn.innerText = '↻ Refresh';
       }
     }
 
@@ -631,10 +664,11 @@
       btn.disabled = true; btn.innerText = 'Updating PIN & Magic Link...';
 
       try {
-        await apiCall({ action: 'claimNewStudentPin', newPin: p1 });
+        // Single-round-trip: returns unlocked portal data immediately
+        const portalData = await apiCall({ action: 'claimNewStudentPin', newPin: p1 });
         activePin = p1;
         showToast('Personal 5-digit PIN saved!');
-        await authenticateAndRoute();
+        applyPortalResponse(portalData);
       } catch (e) {
         showToast(e.message);
       } finally {
@@ -642,13 +676,9 @@
       }
     }
 
-    async function refreshPortal() {
-      const data = await apiCall({ action: 'getStudentPortal' });
-      renderPortal(data);
-    }
-
     function renderPortal(data) {
-      currentBalance = data.student.balance;
+      portalState = data;
+      const currentBalance = data.student.balance;
       document.getElementById('portal-class-label').innerText = (data.className || 'PEP LITE').toUpperCase();
       document.getElementById('student-name').innerText = data.student.name;
       document.getElementById('student-balance').innerText = currentBalance;
@@ -684,25 +714,75 @@
       `).join('') : '<p style="color:#5f6368;font-size:13px;">No point activity yet.</p>';
     }
 
+    /**
+     * Optimistic Reward Redemption + Single-Round-Trip Sync
+     */
     async function redeemReward(itemName, cost) {
       if (!confirm(`Request "${itemName}" for ${cost} points?`)) return;
+
+      const snapshot = JSON.parse(JSON.stringify(portalState));
+      portalState.history.unshift({
+        date: 'Just now',
+        label: itemName,
+        points: -Math.abs(cost),
+        status: 'Pending'
+      });
+      renderPortal(portalState);
+      showToast('Redemption request sent to your teachers!');
+
+      inFlightMutations++;
       try {
-        await apiCall({ action: 'submitStudentRequest', type: 'Redeem', details: itemName, points: cost });
-        showToast('Redemption request sent to your teachers!');
-        await refreshPortal();
-      } catch (e) { showToast(e.message); }
+        const authoritativeData = await apiCall({
+          action: 'submitStudentRequest',
+          type: 'Redeem',
+          details: itemName,
+          points: cost
+        });
+        renderPortal(authoritativeData);
+      } catch (e) {
+        renderPortal(snapshot);
+        showToast(e.message);
+      } finally {
+        inFlightMutations = Math.max(0, inFlightMutations - 1);
+      }
     }
 
+    /**
+     * Optimistic Point Claim + Single-Round-Trip Sync
+     */
     async function submitClaim() {
       const [reason, pts] = document.getElementById('claim-reason').value.split('|');
       const note = document.getElementById('claim-note').value.trim();
       if (!note) return showToast('Please describe what you did first.');
+
+      const details = `${reason} — "${note}"`;
+      const snapshot = JSON.parse(JSON.stringify(portalState));
+
+      portalState.history.unshift({
+        date: 'Just now',
+        label: details,
+        points: Number(pts),
+        status: 'Pending'
+      });
+      document.getElementById('claim-note').value = '';
+      renderPortal(portalState);
+      showToast('Point request submitted!');
+
+      inFlightMutations++;
       try {
-        await apiCall({ action: 'submitStudentRequest', type: 'Claim', details: `${reason} — "${note}"`, points: Number(pts) });
-        showToast('Point request submitted!');
-        document.getElementById('claim-note').value = '';
-        await refreshPortal();
-      } catch (e) { showToast(e.message); }
+        const authoritativeData = await apiCall({
+          action: 'submitStudentRequest',
+          type: 'Claim',
+          details,
+          points: Number(pts)
+        });
+        renderPortal(authoritativeData);
+      } catch (e) {
+        renderPortal(snapshot);
+        showToast(e.message);
+      } finally {
+        inFlightMutations = Math.max(0, inFlightMutations - 1);
+      }
     }
 
     function switchView(view, btn) {
@@ -712,6 +792,7 @@
     }
 
     function logout() {
+      if (pollTimer) clearInterval(pollTimer);
       window.location.href = `${window.location.pathname}?id=${encodeURIComponent(sheetId)}`;
     }
 
