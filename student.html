@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pep Lite — Student Portal</title>
+  <title>Pep Lite — Student Console</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -14,7 +14,8 @@
       --red: #EA4335;
       --yellow: #FBBC05;
       --green: #34A853;
-      --bg: #f8f9fa;
+      --green-dark: #1e8e3e;
+      --bg: #f4f8f5;
       --surface: #ffffff;
       --border: #dadce0;
       --text: #202124;
@@ -23,11 +24,7 @@
       --shadow-md: 0 4px 12px rgba(60,64,67,0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
-    }
-
+    * { box-sizing: border-box; font-family: 'Google Sans', 'Roboto', Arial, sans-serif; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -57,6 +54,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand-link {
@@ -71,20 +69,15 @@
       width: 34px;
       height: 34px;
       border-radius: 8px;
-      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
-      color: white;
+      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
-      box-shadow: 0 2px 4px rgba(66, 133, 244, 0.3);
+      box-shadow: 0 2px 4px rgba(30, 142, 62, 0.3);
+      flex-shrink: 0;
     }
 
-    .brand-name {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
+    .brand-name { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
 
     .brand-badge {
       font-size: 11px;
@@ -98,11 +91,19 @@
       letter-spacing: 0.4px;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #e6f4ea;
+      color: #137333;
+      border: 1px solid #ceead6;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
     }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .btn-ghost {
       background: transparent;
@@ -113,13 +114,8 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .btn-ghost:hover {
-      background: #f1f3f4;
-      color: var(--text);
-    }
+    .btn-ghost:hover { background: #f1f3f4; color: var(--text); }
 
     .main-wrapper {
       width: 100%;
@@ -130,7 +126,7 @@
     }
 
     .hero-banner {
-      background: linear-gradient(135deg, #4285F4 0%, #1a73e8 100%);
+      background: linear-gradient(135deg, #34A853 0%, #1e8e3e 100%);
       color: white;
       border-radius: 12px;
       padding: 22px 24px;
@@ -152,8 +148,26 @@
       width: 140px;
       height: 140px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
       pointer-events: none;
+    }
+
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .hero-console-tag {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
     }
 
     .hero-eyebrow {
@@ -161,30 +175,20 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
-      opacity: 0.9;
-      margin-bottom: 4px;
+      opacity: 0.95;
     }
 
-    .hero-title {
-      font-size: 22px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .hero-sub {
-      font-size: 13px;
-      opacity: 0.9;
-      margin: 6px 0 0 0;
-    }
+    .hero-title { font-size: 22px; font-weight: 700; margin: 0; }
+    .hero-sub { font-size: 13px; opacity: 0.92; margin: 6px 0 0 0; }
 
     .balance-pill {
       text-align: center;
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.22);
       backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.35);
       padding: 12px 18px;
       border-radius: 12px;
-      min-width: 100px;
+      min-width: 104px;
       z-index: 1;
     }
 
@@ -193,15 +197,9 @@
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.6px;
-      opacity: 0.95;
     }
 
-    .balance-num {
-      font-size: 30px;
-      font-weight: 700;
-      line-height: 1.1;
-      margin-top: 2px;
-    }
+    .balance-num { font-size: 30px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
 
     .card {
       background: var(--surface);
@@ -212,17 +210,12 @@
       box-shadow: 0 1px 3px rgba(60,64,67,0.08);
       transition: box-shadow 0.2s ease;
     }
-
     .card:hover { box-shadow: var(--shadow-md); }
-    .card-accent-blue { border-top: 4px solid var(--blue); }
     .card-accent-green { border-top: 4px solid var(--green); }
     .card-accent-yellow { border-top: 4px solid var(--yellow); }
+    .card-accent-blue { border-top: 4px solid var(--blue); }
 
-    h2 {
-      margin: 0 0 12px 0;
-      font-size: 17px;
-      font-weight: 700;
-    }
+    h2 { margin: 0 0 12px 0; font-size: 17px; font-weight: 700; }
 
     label {
       display: block;
@@ -243,34 +236,26 @@
       margin-bottom: 14px;
       background: #fff;
       color: var(--text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
     input:focus, select:focus, textarea:focus {
       outline: none;
-      border-color: var(--blue);
-      box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.15);
+      border-color: var(--green-dark);
+      box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.16);
     }
 
     .btn {
       width: 100%;
       padding: 12px 16px;
-      background: var(--blue-dark);
+      background: var(--green-dark);
       color: white;
       border: none;
       border-radius: 8px;
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
-      transition: background 0.15s ease;
     }
-
-    .btn:hover:not(:disabled) { background: #1557b0; }
-    .btn:disabled {
-      background: #dadce0;
-      color: #80868b;
-      cursor: not-allowed;
-    }
+    .btn:hover:not(:disabled) { background: #137333; }
+    .btn:disabled { background: #dadce0; color: #80868b; cursor: not-allowed; }
 
     .nav-tabs {
       display: flex;
@@ -293,14 +278,9 @@
       color: var(--muted);
       cursor: pointer;
       font-size: 13px;
-      transition: all 0.15s ease;
     }
-
     .nav-btn:hover { background: #f1f3f4; }
-    .nav-btn.active {
-      background: #e8f0fe;
-      color: var(--blue-dark);
-    }
+    .nav-btn.active { background: #e6f4ea; color: #137333; }
 
     .reward-item {
       display: flex;
@@ -312,15 +292,12 @@
       border-radius: 10px;
       margin-bottom: 10px;
       background: #fff;
-      transition: border-color 0.15s ease;
     }
-
     .reward-item:last-child { margin-bottom: 0; }
-    .reward-item:hover { border-color: #bdc1c6; }
 
     .btn-redeem {
       padding: 9px 16px;
-      background: var(--blue-dark);
+      background: var(--green-dark);
       color: white;
       border: none;
       border-radius: 8px;
@@ -329,22 +306,34 @@
       cursor: pointer;
       white-space: nowrap;
     }
+    .btn-redeem:hover:not(:disabled) { background: #137333; }
+    .btn-redeem:disabled { background: #f1f3f4; color: #9aa0a6; cursor: not-allowed; }
 
-    .btn-redeem:hover:not(:disabled) { background: #1557b0; }
-    .btn-redeem:disabled {
-      background: #f1f3f4;
-      color: #9aa0a6;
-      cursor: not-allowed;
+    /* Personal Stats Bar */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
     }
+    .stat-box {
+      background: #f8f9fa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      text-align: center;
+    }
+    .stat-val { font-size: 20px; font-weight: 700; color: var(--text); }
+    .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; margin-top: 2px; }
 
     .hist-item {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       padding: 11px 0;
       border-bottom: 1px solid #f1f3f4;
     }
-
     .hist-item:last-child { border-bottom: none; }
 
     .pill-pending {
@@ -358,25 +347,6 @@
       margin-left: 6px;
     }
 
-    .lb-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 10px 14px;
-      border-radius: 8px;
-      margin-bottom: 8px;
-      background: #f8f9fa;
-      border: 1px solid transparent;
-    }
-
-    .lb-row:last-child { margin-bottom: 0; }
-    .lb-row.me {
-      background: #e8f0fe;
-      border-color: #d2e3fc;
-      font-weight: 700;
-      color: var(--blue-dark);
-    }
-
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -386,13 +356,7 @@
       color: var(--muted);
       margin-top: auto;
     }
-
-    footer a {
-      color: var(--blue-dark);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
+    footer a { color: var(--green-dark); text-decoration: none; font-weight: 500; }
     footer a:hover { text-decoration: underline; }
 
     .toast {
@@ -419,9 +383,15 @@
   <header class="floating-header">
     <div class="header-inner">
       <a href="#top" class="brand-link">
-        <div class="brand-icon">📣</div>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M18 3L9 8H4C2.9 8 2 8.9 2 10V14C2 15.1 2.9 16 4 16H6L8 21H11L9.5 16H11L18 21V3Z" fill="white"/>
+            <path d="M20.5 8.5C21.5 9.5 22 10.7 22 12C22 13.3 21.5 14.5 20.5 15.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
         <span class="brand-name">Pep Lite</span>
         <span class="brand-badge">by Rally</span>
+        <span class="role-pill">Student Console</span>
       </a>
       <div class="header-actions">
         <button id="refresh-btn" class="btn-ghost hidden" onclick="manualRefresh()">↻ Refresh</button>
@@ -435,19 +405,22 @@
     <div id="login-view">
       <div class="hero-banner">
         <div>
-          <div class="hero-eyebrow">Student Rewards Portal</div>
-          <h1 id="login-title" class="hero-title">Pep Lite Sign-In</h1>
-          <p class="hero-sub">Check your point balance, claim classroom rewards, and track your progress.</p>
+          <div class="hero-top-row">
+            <span class="hero-console-tag">Student Console</span>
+            <span class="hero-eyebrow">Pep Lite by Rally</span>
+          </div>
+          <h1 id="login-title" class="hero-title">Student Sign-In</h1>
+          <p class="hero-sub">View your personal point balance, claim classroom rewards, and review your history.</p>
         </div>
       </div>
 
-      <div class="card card-accent-blue">
+      <div class="card card-accent-green">
         <h2>🎓 Sign In With Your 5-Digit PIN</h2>
         <label for="student-select">Select Your Name</label>
         <select id="student-select"><option value="">Loading class roster...</option></select>
         <label for="student-pin">Your 5-Digit Student PIN</label>
         <input type="password" id="student-pin" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="Enter 5-digit PIN">
-        <button class="btn" id="login-btn" onclick="studentLogin()">Open My Pep Account</button>
+        <button class="btn" id="login-btn" onclick="studentLogin()">Open Student Console</button>
       </div>
     </div>
 
@@ -455,22 +428,25 @@
     <div id="claim-pin-view" class="hidden">
       <div class="hero-banner">
         <div>
-          <div class="hero-eyebrow">First-Time Account Setup</div>
-          <h1 class="hero-title">Secure Your Account</h1>
-          <p class="hero-sub">Replace your temporary starter PIN with a private 5-digit PIN.</p>
+          <div class="hero-top-row">
+            <span class="hero-console-tag">Student Console</span>
+            <span class="hero-eyebrow">First-Time Setup</span>
+          </div>
+          <h1 class="hero-title">Create Your Personal PIN</h1>
+          <p class="hero-sub">Replace your starter PIN with a private 5-digit PIN that only you know.</p>
         </div>
       </div>
 
       <div class="card card-accent-green">
-        <h2>🔒 Create Your Personal 5-Digit PIN</h2>
+        <h2>🔒 Set Your Private 5-Digit PIN</h2>
         <p style="font-size:13px;color:#3c4043;margin-top:0;line-height:1.5;">
-          Welcome, <strong id="claim-student-name"></strong>! Choose a new 5-digit PIN that only you know. Your personal Magic Link will update automatically.
+          Welcome, <strong id="claim-student-name"></strong>! Choose a new 5-digit PIN to protect your points. Your Magic Link will update automatically.
         </p>
         <label for="new-pin-1">New 5-Digit PIN</label>
         <input type="password" id="new-pin-1" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="5 digits (e.g., 48291)">
         <label for="new-pin-2">Confirm New 5-Digit PIN</label>
         <input type="password" id="new-pin-2" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="Re-enter 5 digits">
-        <button class="btn" id="save-pin-btn" style="background:#34A853;" onclick="saveClaimedPin()">Save My PIN &amp; Open Store</button>
+        <button class="btn" id="save-pin-btn" onclick="saveClaimedPin()">Save My PIN &amp; Enter Console</button>
       </div>
     </div>
 
@@ -478,20 +454,23 @@
     <div id="portal-view" class="hidden">
       <div class="hero-banner">
         <div>
-          <div id="portal-class-label" class="hero-eyebrow">PEP LITE STUDENT PORTAL</div>
+          <div class="hero-top-row">
+            <span class="hero-console-tag">Student Console</span>
+            <span id="portal-class-label" class="hero-eyebrow">PEP LITE</span>
+          </div>
           <h1 id="student-name" class="hero-title">Student Name</h1>
-          <p class="hero-sub">Keep earning points through positive classroom leadership!</p>
+          <p class="hero-sub">Earn points through leadership, focus, and collaboration!</p>
         </div>
         <div class="balance-pill">
-          <div class="balance-label">Balance</div>
+          <div class="balance-label">My Balance</div>
           <div id="student-balance" class="balance-num">--</div>
         </div>
       </div>
 
       <div class="nav-tabs">
-        <button class="nav-btn active" onclick="switchView('store', this)">🎁 Store</button>
+        <button class="nav-btn active" onclick="switchView('store', this)">🎁 Rewards Store</button>
         <button class="nav-btn" onclick="switchView('claim', this)">🙋 Request Points</button>
-        <button class="nav-btn" onclick="switchView('activity', this)">📊 History &amp; Top 5</button>
+        <button class="nav-btn" onclick="switchView('history', this)">📜 My Point History</button>
       </div>
 
       <div id="view-store" class="card card-accent-yellow">
@@ -510,16 +489,27 @@
         </select>
         <label for="claim-note">What Did You Do?</label>
         <textarea id="claim-note" rows="3" placeholder="Briefly describe your positive contribution..."></textarea>
-        <button id="claim-btn" class="btn" style="background:#34A853;" onclick="submitClaim()">Submit Point Request</button>
+        <button id="claim-btn" class="btn" onclick="submitClaim()">Submit Point Request</button>
       </div>
 
-      <div id="view-activity" class="hidden">
-        <div class="card card-accent-blue">
-          <h2>🏆 Top 5 Point Earners</h2>
-          <div id="leaderboard-list"></div>
+      <div id="view-history" class="hidden">
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div id="stat-balance" class="stat-val" style="color:#1e8e3e;">0</div>
+            <div class="stat-lbl">Available</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-earned" class="stat-val" style="color:#1a73e8;">0</div>
+            <div class="stat-lbl">Total Earned</div>
+          </div>
+          <div class="stat-box">
+            <div id="stat-spent" class="stat-val" style="color:#5f6368;">0</div>
+            <div class="stat-lbl">Redeemed</div>
+          </div>
         </div>
-        <div class="card">
-          <h2>Recent Point Activity</h2>
+
+        <div class="card card-accent-blue">
+          <h2>📜 My Point &amp; Reward History</h2>
           <div id="history-list"></div>
         </div>
       </div>
@@ -604,7 +594,7 @@
         showToast(e.message);
         document.getElementById('login-view').classList.remove('hidden');
       } finally {
-        if (btn) { btn.disabled = false; btn.innerText = 'Open My Pep Account'; }
+        if (btn) { btn.disabled = false; btn.innerText = 'Open Student Console'; }
       }
     }
 
@@ -624,18 +614,13 @@
       }
     }
 
-    /**
-     * Safe 20-second background sync so teacher awards appear automatically
-     */
     function startSafeStudentPolling() {
       if (pollTimer) clearInterval(pollTimer);
       pollTimer = setInterval(async () => {
         if (document.hidden || inFlightMutations > 0) return;
         try {
           const freshData = await apiCall({ action: 'getStudentPortal' });
-          if (inFlightMutations === 0 && !freshData.mustChangePin) {
-            renderPortal(freshData);
-          }
+          if (inFlightMutations === 0 && !freshData.mustChangePin) renderPortal(freshData);
         } catch (e) {}
       }, 20000);
     }
@@ -664,7 +649,6 @@
       btn.disabled = true; btn.innerText = 'Updating PIN & Magic Link...';
 
       try {
-        // Single-round-trip: returns unlocked portal data immediately
         const portalData = await apiCall({ action: 'claimNewStudentPin', newPin: p1 });
         activePin = p1;
         showToast('Personal 5-digit PIN saved!');
@@ -672,7 +656,7 @@
       } catch (e) {
         showToast(e.message);
       } finally {
-        btn.disabled = false; btn.innerText = 'Save My PIN & Open Store';
+        btn.disabled = false; btn.innerText = 'Save My PIN & Enter Console';
       }
     }
 
@@ -682,6 +666,10 @@
       document.getElementById('portal-class-label').innerText = (data.className || 'PEP LITE').toUpperCase();
       document.getElementById('student-name').innerText = data.student.name;
       document.getElementById('student-balance').innerText = currentBalance;
+
+      document.getElementById('stat-balance').innerText = currentBalance;
+      document.getElementById('stat-earned').innerText = data.student.earned ?? currentBalance;
+      document.getElementById('stat-spent').innerText = data.student.spent ?? 0;
 
       const rewContainer = document.getElementById('rewards-list');
       rewContainer.innerHTML = data.rewards.length ? data.rewards.map(r => `
@@ -695,28 +683,19 @@
         </div>
       `).join('') : '<p style="color:#5f6368;font-size:13px;">No rewards available right now.</p>';
 
-      const medals = ['🥇', '🥈', '🥉', '4.', '5.'];
-      document.getElementById('leaderboard-list').innerHTML = data.leaderboard.length ? data.leaderboard.map((item, idx) => `
-        <div class="lb-row ${item.id === activeStudentId ? 'me' : ''}">
-          <span><strong>${medals[idx] || (idx+1)+'.'}</strong> ${item.displayName}</span>
-          <span style="font-weight:700;color:#1a73e8;">${item.earned} pts</span>
-        </div>
-      `).join('') : '<p style="color:#5f6368;font-size:13px;">No points logged yet.</p>';
-
       document.getElementById('history-list').innerHTML = data.history.length ? data.history.map(tx => `
         <div class="hist-item">
           <div>
-            <div style="font-size:13px;font-weight:500;">${tx.label}${tx.status === 'Pending' ? '<span class="pill-pending">Pending</span>' : ''}</div>
-            <div style="font-size:11px;color:#5f6368;margin-top:2px;">${tx.date}</div>
+            <div style="font-size:13px;font-weight:600;">${tx.label}${tx.status === 'Pending' ? '<span class="pill-pending">Pending</span>' : ''}</div>
+            <div style="font-size:11px;color:#5f6368;margin-top:2px;">${tx.date}${tx.actor ? ' &bull; ' + tx.actor : ''}</div>
           </div>
-          <div style="font-weight:700;font-size:14px;color:${tx.points >= 0 ? '#137333' : '#c5221f'};">${tx.points >= 0 ? '+' : ''}${tx.points}</div>
+          <div style="font-weight:700;font-size:14px;white-space:nowrap;color:${tx.points >= 0 ? '#137333' : '#c5221f'};">
+            ${tx.points >= 0 ? '+' : ''}${tx.points} pts
+          </div>
         </div>
       `).join('') : '<p style="color:#5f6368;font-size:13px;">No point activity yet.</p>';
     }
 
-    /**
-     * Optimistic Reward Redemption + Single-Round-Trip Sync
-     */
     async function redeemReward(itemName, cost) {
       if (!confirm(`Request "${itemName}" for ${cost} points?`)) return;
 
@@ -724,6 +703,7 @@
       portalState.history.unshift({
         date: 'Just now',
         label: itemName,
+        actor: 'Awaiting Approval',
         points: -Math.abs(cost),
         status: 'Pending'
       });
@@ -747,9 +727,6 @@
       }
     }
 
-    /**
-     * Optimistic Point Claim + Single-Round-Trip Sync
-     */
     async function submitClaim() {
       const [reason, pts] = document.getElementById('claim-reason').value.split('|');
       const note = document.getElementById('claim-note').value.trim();
@@ -761,6 +738,7 @@
       portalState.history.unshift({
         date: 'Just now',
         label: details,
+        actor: 'Awaiting Approval',
         points: Number(pts),
         status: 'Pending'
       });
@@ -788,7 +766,7 @@
     function switchView(view, btn) {
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      ['store', 'claim', 'activity'].forEach(v => document.getElementById('view-' + v).classList.toggle('hidden', v !== view));
+      ['store', 'claim', 'history'].forEach(v => document.getElementById('view-' + v).classList.toggle('hidden', v !== view));
     }
 
     function logout() {
