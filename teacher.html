@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pep Lite — Teacher Portal</title>
+  <title>Pep Lite — Teacher Console</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
@@ -23,11 +23,7 @@
       --shadow-md: 0 4px 12px rgba(60,64,67,0.12);
     }
 
-    * {
-      box-sizing: border-box;
-      font-family: 'Google Sans', 'Roboto', Arial, sans-serif;
-    }
-
+    * { box-sizing: border-box; font-family: 'Google Sans', 'Roboto', Arial, sans-serif; }
     html { scroll-behavior: smooth; }
 
     body {
@@ -51,12 +47,13 @@
     }
 
     .header-inner {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
+      flex-wrap: wrap;
     }
 
     .brand-link {
@@ -72,19 +69,14 @@
       height: 34px;
       border-radius: 8px;
       background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
-      color: white;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 18px;
       box-shadow: 0 2px 4px rgba(66, 133, 244, 0.3);
+      flex-shrink: 0;
     }
 
-    .brand-name {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.2px;
-    }
+    .brand-name { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
 
     .brand-badge {
       font-size: 11px;
@@ -98,11 +90,19 @@
       letter-spacing: 0.4px;
     }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .role-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      background: #e8f0fe;
+      color: var(--blue-dark);
+      border: 1px solid #d2e3fc;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.5px;
     }
+
+    .header-actions { display: flex; align-items: center; gap: 8px; }
 
     .sync-dot {
       width: 8px;
@@ -110,14 +110,8 @@
       border-radius: 50%;
       background: var(--green);
       display: inline-block;
-      transition: background 0.2s ease;
     }
-
-    .sync-dot.saving {
-      background: var(--yellow);
-      animation: pulse 0.8s infinite alternate;
-    }
-
+    .sync-dot.saving { background: var(--yellow); animation: pulse 0.8s infinite alternate; }
     @keyframes pulse { from { opacity: 0.4; } to { opacity: 1; } }
 
     .btn-ghost {
@@ -129,17 +123,12 @@
       font-size: 12px;
       font-weight: 500;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .btn-ghost:hover {
-      background: #f1f3f4;
-      color: var(--text);
-    }
+    .btn-ghost:hover { background: #f1f3f4; color: var(--text); }
 
     .main-wrapper {
       width: 100%;
-      max-width: 680px;
+      max-width: 720px;
       margin: 24px auto;
       padding: 0 16px;
       flex: 1;
@@ -168,26 +157,34 @@
       pointer-events: none;
     }
 
+    .hero-top-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .hero-console-tag {
+      background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.7px;
+    }
+
     .hero-eyebrow {
       font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.8px;
       opacity: 0.9;
-      margin-bottom: 4px;
     }
 
-    .hero-title {
-      font-size: 22px;
-      font-weight: 700;
-      margin: 0;
-    }
-
-    .hero-sub {
-      font-size: 13px;
-      opacity: 0.9;
-      margin: 6px 0 0 0;
-    }
+    .hero-title { font-size: 22px; font-weight: 700; margin: 0; }
+    .hero-sub { font-size: 13px; opacity: 0.92; margin: 6px 0 0 0; }
 
     .card {
       background: var(--surface);
@@ -198,18 +195,12 @@
       box-shadow: 0 1px 3px rgba(60,64,67,0.08);
       transition: box-shadow 0.2s ease;
     }
-
     .card:hover { box-shadow: var(--shadow-md); }
     .card-accent-blue { border-top: 4px solid var(--blue); }
     .card-accent-green { border-top: 4px solid var(--green); }
     .card-accent-yellow { border-top: 4px solid var(--yellow); }
 
-    h2 {
-      margin: 0 0 14px 0;
-      font-size: 17px;
-      font-weight: 700;
-      color: var(--text);
-    }
+    h2 { margin: 0 0 14px 0; font-size: 17px; font-weight: 700; color: var(--text); }
 
     label {
       display: block;
@@ -230,9 +221,7 @@
       margin-bottom: 14px;
       background: #fff;
       color: var(--text);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-
     input:focus, select:focus {
       outline: none;
       border-color: var(--blue);
@@ -249,18 +238,13 @@
       font-weight: 600;
       font-size: 14px;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.1s ease;
     }
-
     .btn:hover:not(:disabled) { background: #1557b0; }
-    .btn:disabled {
-      background: #dadce0;
-      color: #80868b;
-      cursor: not-allowed;
-    }
+    .btn:disabled { background: #dadce0; color: #80868b; cursor: not-allowed; }
 
     .tabs {
-      display: flex;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 6px;
       margin-bottom: 16px;
       background: var(--surface);
@@ -271,8 +255,7 @@
     }
 
     .tab {
-      flex: 1;
-      padding: 10px 12px;
+      padding: 10px 8px;
       border: none;
       background: transparent;
       cursor: pointer;
@@ -280,22 +263,18 @@
       color: var(--muted);
       border-radius: 7px;
       font-size: 13px;
-      transition: all 0.15s ease;
+      white-space: nowrap;
     }
-
     .tab:hover { background: #f1f3f4; }
-    .tab.active {
-      background: #e8f0fe;
-      color: var(--blue-dark);
-    }
+    .tab.active { background: #e8f0fe; color: var(--blue-dark); }
 
     .badge {
       background: var(--red);
       color: white;
       border-radius: 999px;
-      padding: 2px 7px;
-      font-size: 11px;
-      margin-left: 5px;
+      padding: 2px 6px;
+      font-size: 10px;
+      margin-left: 4px;
     }
 
     .student-list {
@@ -317,9 +296,7 @@
       margin-bottom: 4px;
       background: #fff;
       border: 1px solid transparent;
-      transition: all 0.12s ease;
     }
-
     .student-item:last-child { margin-bottom: 0; }
     .student-item:hover { background: #f1f3f4; }
     .student-item.selected {
@@ -353,22 +330,9 @@
       font-weight: 700;
       font-size: 15px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
-
-    .pt-btn:hover { background: #f8f9fa; }
-    .pt-btn.active {
-      background: var(--green);
-      color: white;
-      border-color: var(--green);
-      box-shadow: 0 2px 6px rgba(52, 168, 83, 0.25);
-    }
-
-    .pt-btn.neg.active {
-      background: var(--red);
-      border-color: var(--red);
-      box-shadow: 0 2px 6px rgba(234, 67, 53, 0.25);
-    }
+    .pt-btn.active { background: var(--green); color: white; border-color: var(--green); }
+    .pt-btn.neg.active { background: var(--red); border-color: var(--red); }
 
     .req-card { border-left: 4px solid var(--blue); }
     .req-card.redeem { border-left-color: var(--yellow); }
@@ -401,6 +365,28 @@
       cursor: pointer;
     }
 
+    /* Teacher Leaderboard & Recent History */
+    .lb-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 8px;
+      background: #f8f9fa;
+    }
+    .lb-row:last-child { margin-bottom: 0; }
+
+    .hist-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px solid #f1f3f4;
+    }
+    .hist-item:last-child { border-bottom: none; }
+
     footer {
       border-top: 1px solid var(--border);
       background: var(--surface);
@@ -410,13 +396,7 @@
       color: var(--muted);
       margin-top: auto;
     }
-
-    footer a {
-      color: var(--blue-dark);
-      text-decoration: none;
-      font-weight: 500;
-    }
-
+    footer a { color: var(--blue-dark); text-decoration: none; font-weight: 500; }
     footer a:hover { text-decoration: underline; }
 
     .toast {
@@ -443,9 +423,15 @@
   <header class="floating-header">
     <div class="header-inner">
       <a href="#top" class="brand-link">
-        <div class="brand-icon">📣</div>
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
+            <path d="M18 3L9 8H4C2.9 8 2 8.9 2 10V14C2 15.1 2.9 16 4 16H6L8 21H11L9.5 16H11L18 21V3Z" fill="white"/>
+            <path d="M20.5 8.5C21.5 9.5 22 10.7 22 12C22 13.3 21.5 14.5 20.5 15.5" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
         <span class="brand-name">Pep Lite</span>
         <span class="brand-badge">by Rally</span>
+        <span class="role-pill">Teacher Console</span>
       </a>
       <div class="header-actions">
         <span id="sync-dot" class="sync-dot hidden" title="Connected to Google Sheets"></span>
@@ -458,9 +444,12 @@
     <!-- LOGIN GATE -->
     <div id="login-view">
       <div class="hero-banner">
-        <div class="hero-eyebrow">Educator Workspace</div>
-        <h1 class="hero-title">Teacher &amp; Co-Teacher Portal</h1>
-        <p class="hero-sub">Award positive behavior points, review student claims, and manage your classroom store.</p>
+        <div class="hero-top-row">
+          <span class="hero-console-tag">Teacher Console</span>
+          <span class="hero-eyebrow">Pep Lite by Rally</span>
+        </div>
+        <h1 class="hero-title">Educator Sign-In</h1>
+        <p class="hero-sub">Award positive behavior points, approve student requests, and view classroom activity.</p>
       </div>
 
       <div class="card card-accent-blue">
@@ -469,21 +458,25 @@
         <input type="text" id="teacher-name" placeholder="e.g., Mr. Herzek">
         <label for="teacher-pin">5-Digit Teacher PIN (From Settings Tab)</label>
         <input type="password" id="teacher-pin" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="5-digit PIN">
-        <button class="btn" id="login-btn" onclick="unlockPortal()">Unlock Pep Lite</button>
+        <button class="btn" id="login-btn" onclick="unlockPortal()">Unlock Teacher Console</button>
       </div>
     </div>
 
     <!-- MAIN APP -->
     <div id="app-view" class="hidden">
       <div class="hero-banner">
-        <div class="hero-eyebrow">Active Classroom</div>
+        <div class="hero-top-row">
+          <span class="hero-console-tag">Teacher Console</span>
+          <span class="hero-eyebrow">Pep Lite by Rally</span>
+        </div>
         <h1 id="class-title" class="hero-title">Pep Lite Classroom</h1>
         <p id="teacher-welcome" class="hero-sub">Signed in as Co-Teacher</p>
       </div>
 
       <div class="tabs">
-        <button class="tab active" onclick="switchTab('award', this)">✨ Award Points</button>
+        <button class="tab active" onclick="switchTab('award', this)">✨ Award</button>
         <button class="tab" onclick="switchTab('queue', this)">📥 Queue <span id="queue-badge" class="badge hidden">0</span></button>
+        <button class="tab" onclick="switchTab('activity', this)">📊 Activity</button>
         <button class="tab" onclick="switchTab('store', this)">🎁 Store</button>
       </div>
 
@@ -527,6 +520,18 @@
         <div id="queue-list"></div>
       </div>
 
+      <!-- ACTIVITY & LEADERBOARD TAB -->
+      <div id="tab-activity" class="hidden">
+        <div class="card card-accent-blue">
+          <h2>🏆 Classroom Top Point Earners (Teacher View)</h2>
+          <div id="teacher-leaderboard"></div>
+        </div>
+        <div class="card card-accent-green">
+          <h2>📜 Recent Point History (Last 20 Logs)</h2>
+          <div id="teacher-history"></div>
+        </div>
+      </div>
+
       <!-- STORE TAB -->
       <div id="tab-store" class="hidden">
         <div class="card card-accent-yellow">
@@ -548,7 +553,7 @@
   </main>
 
   <footer>
-    &copy; 2026 Charles Herzek. All rights reserved. &bull; <strong>Pep Lite</strong> by Rally &bull; <a href="privacy.html" target="_blank">Privacy Policy</a>
+    &copy; 2026 Charles Herzek. All rights reserved. &bull; <strong>Pep Lite</strong> by Rally &bull; <a href="help.html" target="_blank">Help Guide</a> &bull; <a href="privacy.html" target="_blank">Privacy Policy</a>
   </footer>
   <div id="toast" class="toast"></div>
 
@@ -558,12 +563,9 @@
     let sessionPin = localStorage.getItem('peplite_pin_' + sheetId) || '';
     let teacherName = localStorage.getItem('peplite_actor_' + sheetId) || '';
 
-    // Authoritative local state
-    let state = { className: '', students: [], rewards: [], pending: [] };
+    let state = { className: '', students: [], rewards: [], pending: [], leaderboard: [], recentHistory: [] };
     let selectedIds = new Set();
     let currentPoints = 1;
-
-    // Concurrency & anti-flicker lock
     let inFlightMutations = 0;
     let pollTimer = null;
 
@@ -580,7 +582,6 @@
       const dot = document.getElementById('sync-dot');
       if (!dot) return;
       dot.classList.toggle('saving', isSaving);
-      dot.title = isSaving ? 'Syncing with Google Sheets...' : 'Up to date with Google Sheets';
     }
 
     async function apiCall(payload) {
@@ -621,34 +622,27 @@
         showToast(e.message);
         localStorage.removeItem('peplite_pin_' + sheetId);
       } finally {
-        btn.disabled = false; btn.innerText = 'Unlock Pep Lite';
+        btn.disabled = false; btn.innerText = 'Unlock Teacher Console';
       }
     }
 
-    /**
-     * Safe 15-second background polling: skips if tab is hidden or a mutation is in flight
-     */
     function startSafePolling() {
       if (pollTimer) clearInterval(pollTimer);
       pollTimer = setInterval(async () => {
         if (document.hidden || inFlightMutations > 0) return;
         try {
           const freshData = await apiCall({ action: 'getTeacherData' });
-          // Double-check no mutation started while the poll was in flight
-          if (inFlightMutations === 0) {
-            renderAll(freshData);
-          }
-        } catch (e) {
-          // Silent retry on next cycle
-        }
+          if (inFlightMutations === 0) renderAll(freshData);
+        } catch (e) {}
       }, 15000);
     }
 
     function renderAll(data) {
       state = data;
       filterStudents();
-      renderQueue(state.pending);
-      renderStore(state.rewards);
+      renderQueue(state.pending || []);
+      renderActivity(state.leaderboard || [], state.recentHistory || []);
+      renderStore(state.rewards || []);
     }
 
     function renderStudents(list) {
@@ -689,17 +683,13 @@
       btn.classList.add('active');
     }
 
-    /**
-     * Optimistic Point Award + Single-Round-Trip Server Reconciliation
-     */
     async function submitAward() {
       if (!selectedIds.size) return showToast('Select at least one student.');
       const targetIds = Array.from(selectedIds);
       const ptsToAward = currentPoints;
       const category = document.getElementById('category-select').value;
 
-      // 1. Optimistic UI update (< 10ms)
-      const previousStudents = JSON.parse(JSON.stringify(state.students));
+      const snapshot = JSON.parse(JSON.stringify(state));
       state.students = state.students.map(s =>
         selectedIds.has(s.id) ? { ...s, balance: s.balance + ptsToAward } : s
       );
@@ -707,7 +697,6 @@
       filterStudents();
       showToast(`Awarded ${ptsToAward > 0 ? '+' : ''}${ptsToAward} pts to ${targetIds.length} student(s)!`);
 
-      // 2. Background single-round-trip sync
       inFlightMutations++;
       setSyncStatus(true);
       try {
@@ -719,8 +708,7 @@
         });
         renderAll(authoritativeState);
       } catch (e) {
-        state.students = previousStudents;
-        filterStudents();
+        renderAll(snapshot);
         showToast('Sync error: ' + e.message);
       } finally {
         inFlightMutations = Math.max(0, inFlightMutations - 1);
@@ -757,14 +745,37 @@
       `).join('');
     }
 
-    /**
-     * Optimistic Queue Approval/Denial + Single-Round-Trip Server Reconciliation
-     */
+    function renderActivity(leaderboard, history) {
+      const lbContainer = document.getElementById('teacher-leaderboard');
+      const medals = ['🥇', '🥈', '🥉'];
+      lbContainer.innerHTML = leaderboard.length ? leaderboard.map((item, idx) => `
+        <div class="lb-row">
+          <span><strong>${medals[idx] || (idx + 1) + '.'}</strong> ${item.name}</span>
+          <span style="font-size:13px;">
+            <strong style="color:#1a73e8;">${item.earned} earned</strong>
+            <span style="color:#5f6368;margin-left:6px;">(${item.balance} bal)</span>
+          </span>
+        </div>
+      `).join('') : '<div style="color:#5f6368;font-size:13px;">No points earned yet.</div>';
+
+      const histContainer = document.getElementById('teacher-history');
+      histContainer.innerHTML = history.length ? history.map(tx => `
+        <div class="hist-item">
+          <div>
+            <div style="font-size:13px;font-weight:600;">${tx.studentName} &mdash; <span style="font-weight:400;color:#3c4043;">${tx.reason}</span></div>
+            <div style="font-size:11px;color:#5f6368;margin-top:2px;">${tx.timestamp} &bull; Logged by ${tx.actor}</div>
+          </div>
+          <div style="font-weight:700;font-size:14px;white-space:nowrap;color:${tx.points >= 0 ? '#137333' : '#c5221f'};">
+            ${tx.points >= 0 ? '+' : ''}${tx.points} pts
+          </div>
+        </div>
+      `).join('') : '<div style="color:#5f6368;font-size:13px;">No point transactions recorded yet.</div>';
+    }
+
     async function handleDecision(rowNum, decision) {
       const snapshot = JSON.parse(JSON.stringify(state));
       const reqItem = state.pending.find(r => r.rowNum === rowNum);
 
-      // 1. Optimistically remove card from queue & adjust student balance if Approved
       state.pending = state.pending.filter(r => r.rowNum !== rowNum);
       if (reqItem && decision === 'Approved') {
         const delta = reqItem.type === 'Redeem' ? -Math.abs(reqItem.points) : Math.abs(reqItem.points);
@@ -775,7 +786,6 @@
       renderAll(state);
       showToast(`Request ${decision.toLowerCase()}.`);
 
-      // 2. Background single-round-trip sync
       inFlightMutations++;
       setSyncStatus(true);
       try {
@@ -860,7 +870,7 @@
     function switchTab(tab, btn) {
       document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
-      ['award', 'queue', 'store'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
+      ['award', 'queue', 'activity', 'store'].forEach(t => document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab));
     }
 
     function logout() {
