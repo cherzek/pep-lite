@@ -11,7 +11,6 @@
     :root {
       --blue: #4285F4;
       --blue-dark: #1a73e8;
-      --red: #EA4335;
       --yellow: #FBBC05;
       --green: #34A853;
       --green-dark: #1e8e3e;
@@ -25,356 +24,140 @@
     }
 
     * { box-sizing: border-box; font-family: 'Google Sans', 'Roboto', Arial, sans-serif; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-    }
+    body { margin: 0; background: var(--bg); color: var(--text); display: flex; flex-direction: column; min-height: 100vh; }
 
     .floating-header {
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--border);
-      box-shadow: 0 1px 4px rgba(60,64,67,0.08);
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border); box-shadow: 0 1px 4px rgba(60,64,67,0.08);
       padding: 12px 20px;
     }
 
     .header-inner {
-      max-width: 680px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      flex-wrap: wrap;
+      max-width: 680px; margin: 0 auto;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
     }
 
-    .brand-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-    }
-
+    .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
     .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 8px;
+      width: 34px; height: 34px; border-radius: 8px;
       background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      display: flex; align-items: center; justify-content: center;
       box-shadow: 0 2px 4px rgba(30, 142, 62, 0.3);
-      flex-shrink: 0;
     }
-
-    .brand-name { font-size: 18px; font-weight: 700; letter-spacing: -0.2px; }
-
+    .brand-name { font-size: 18px; font-weight: 700; }
     .brand-badge {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: #fef7e0;
-      color: #b06000;
-      border: 1px solid #fde293;
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.4px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      background: #fef7e0; color: #b06000; border: 1px solid #fde293;
+      padding: 2px 8px; border-radius: 999px;
     }
-
     .role-pill {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      background: #e6f4ea;
-      color: #137333;
-      border: 1px solid #ceead6;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.5px;
+      font-size: 11px; font-weight: 700; text-transform: uppercase;
+      background: #e6f4ea; color: #137333; border: 1px solid #ceead6;
+      padding: 3px 9px; border-radius: 999px;
     }
 
     .header-actions { display: flex; align-items: center; gap: 8px; }
-
     .btn-ghost {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 500;
-      cursor: pointer;
+      background: transparent; border: 1px solid var(--border); color: var(--muted);
+      padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
     }
     .btn-ghost:hover { background: #f1f3f4; color: var(--text); }
 
-    .main-wrapper {
-      width: 100%;
-      max-width: 680px;
-      margin: 24px auto;
-      padding: 0 16px;
-      flex: 1;
-    }
+    .main-wrapper { width: 100%; max-width: 680px; margin: 24px auto; padding: 0 16px; flex: 1; }
 
     .hero-banner {
       background: linear-gradient(135deg, #34A853 0%, #1e8e3e 100%);
-      color: white;
-      border-radius: 12px;
-      padding: 22px 24px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-      position: relative;
-      overflow: hidden;
+      color: white; border-radius: 12px; padding: 22px 24px; margin-bottom: 18px;
+      box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center; gap: 16px;
     }
-
-    .hero-banner::after {
-      content: "";
-      position: absolute;
-      right: -24px;
-      bottom: -36px;
-      width: 140px;
-      height: 140px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.14);
-      pointer-events: none;
-    }
-
-    .hero-top-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 6px;
-    }
-
+    .hero-top-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .hero-console-tag {
-      background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 2px 9px;
-      border-radius: 999px;
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.7px;
+      background: rgba(255, 255, 255, 0.22); border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 2px 9px; border-radius: 999px; font-size: 10px; font-weight: 700; text-transform: uppercase;
     }
-
-    .hero-eyebrow {
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-      opacity: 0.95;
-    }
-
+    .hero-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.95; }
     .hero-title { font-size: 22px; font-weight: 700; margin: 0; }
     .hero-sub { font-size: 13px; opacity: 0.92; margin: 6px 0 0 0; }
 
     .balance-pill {
-      text-align: center;
-      background: rgba(255, 255, 255, 0.22);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      padding: 12px 18px;
-      border-radius: 12px;
-      min-width: 104px;
-      z-index: 1;
+      text-align: center; background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35); padding: 12px 18px; border-radius: 12px; min-width: 104px;
     }
-
-    .balance-label {
-      font-size: 10px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.6px;
-    }
-
+    .balance-label { font-size: 10px; font-weight: 700; text-transform: uppercase; }
     .balance-num { font-size: 30px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
 
     .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 20px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(60,64,67,0.08);
-      transition: box-shadow 0.2s ease;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(60,64,67,0.08);
     }
-    .card:hover { box-shadow: var(--shadow-md); }
     .card-accent-green { border-top: 4px solid var(--green); }
     .card-accent-yellow { border-top: 4px solid var(--yellow); }
     .card-accent-blue { border-top: 4px solid var(--blue); }
 
     h2 { margin: 0 0 12px 0; font-size: 17px; font-weight: 700; }
-
     label {
-      display: block;
-      font-weight: 700;
-      margin-bottom: 6px;
-      font-size: 11px;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
+      display: block; font-weight: 700; margin-bottom: 6px; font-size: 11px;
+      color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px;
     }
 
     input, select, textarea {
-      width: 100%;
-      padding: 11px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      margin-bottom: 14px;
-      background: #fff;
-      color: var(--text);
+      width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px;
+      font-size: 14px; margin-bottom: 14px; background: #fff; color: var(--text);
     }
     input:focus, select:focus, textarea:focus {
-      outline: none;
-      border-color: var(--green-dark);
-      box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.16);
+      outline: none; border-color: var(--green-dark); box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.16);
     }
 
     .btn {
-      width: 100%;
-      padding: 12px 16px;
-      background: var(--green-dark);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 14px;
-      cursor: pointer;
+      width: 100%; padding: 12px 16px; background: var(--green-dark); color: white;
+      border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;
     }
     .btn:hover:not(:disabled) { background: #137333; }
     .btn:disabled { background: #dadce0; color: #80868b; cursor: not-allowed; }
 
     .nav-tabs {
-      display: flex;
-      gap: 6px;
-      background: var(--surface);
-      padding: 6px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-      box-shadow: 0 1px 2px rgba(60,64,67,0.06);
+      display: flex; gap: 6px; background: var(--surface); padding: 6px;
+      border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px;
     }
-
     .nav-btn {
-      flex: 1;
-      padding: 10px 12px;
-      border: none;
-      background: transparent;
-      border-radius: 7px;
-      font-weight: 600;
-      color: var(--muted);
-      cursor: pointer;
-      font-size: 13px;
+      flex: 1; padding: 10px 12px; border: none; background: transparent; border-radius: 7px;
+      font-weight: 600; color: var(--muted); cursor: pointer; font-size: 13px;
     }
-    .nav-btn:hover { background: #f1f3f4; }
     .nav-btn.active { background: #e6f4ea; color: #137333; }
 
     .reward-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 14px;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      margin-bottom: 10px;
-      background: #fff;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
     }
-    .reward-item:last-child { margin-bottom: 0; }
-
     .btn-redeem {
-      padding: 9px 16px;
-      background: var(--green-dark);
-      color: white;
-      border: none;
-      border-radius: 8px;
-      font-weight: 600;
-      font-size: 13px;
-      cursor: pointer;
-      white-space: nowrap;
+      padding: 9px 16px; background: var(--green-dark); color: white; border: none;
+      border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;
     }
-    .btn-redeem:hover:not(:disabled) { background: #137333; }
     .btn-redeem:disabled { background: #f1f3f4; color: #9aa0a6; cursor: not-allowed; }
 
-    /* Personal Stats Bar */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-    .stat-box {
-      background: #f8f9fa;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      text-align: center;
-    }
-    .stat-val { font-size: 20px; font-weight: 700; color: var(--text); }
-    .stat-lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; font-weight: 600; margin-top: 2px; }
-
     .hist-item {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      padding: 11px 0;
-      border-bottom: 1px solid #f1f3f4;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 11px 0; border-bottom: 1px solid #f1f3f4;
     }
     .hist-item:last-child { border-bottom: none; }
 
     .pill-pending {
-      background: #fef7e0;
-      color: #b06000;
-      border: 1px solid #fde293;
-      padding: 2px 7px;
-      border-radius: 999px;
-      font-weight: 700;
-      font-size: 10px;
-      margin-left: 6px;
+      background: #fef7e0; color: #b06000; border: 1px solid #fde293;
+      padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; margin-left: 6px;
     }
 
     footer {
-      border-top: 1px solid var(--border);
-      background: var(--surface);
-      padding: 18px 16px;
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: auto;
+      border-top: 1px solid var(--border); background: var(--surface);
+      padding: 18px 16px; text-align: center; font-size: 12px; color: var(--muted); margin-top: auto;
     }
     footer a { color: var(--green-dark); text-decoration: none; font-weight: 500; }
-    footer a:hover { text-decoration: underline; }
 
     .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #202124;
-      color: white;
-      padding: 11px 20px;
-      border-radius: 8px;
-      font-size: 13px;
-      font-weight: 500;
-      box-shadow: var(--shadow-md);
-      display: none;
-      z-index: 200;
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #202124; color: white; padding: 11px 20px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; box-shadow: var(--shadow-md); display: none; z-index: 200;
     }
-
     .hidden { display: none; }
   </style>
 </head>
@@ -394,8 +177,8 @@
         <span class="role-pill">Student Console</span>
       </a>
       <div class="header-actions">
-        <button id="refresh-btn" class="btn-ghost hidden" onclick="manualRefresh()">↻ Refresh</button>
-        <button id="switch-student-btn" class="btn-ghost hidden" onclick="logout()">Switch Student</button>
+        <button id="refresh-btn" class="btn-ghost hidden" onclick="refreshBalance()">↻ Sync Balance</button>
+        <button id="switch-student-btn" class="btn-ghost hidden" onclick="logout()">Sign Out</button>
       </div>
     </div>
   </header>
@@ -410,37 +193,37 @@
             <span class="hero-eyebrow">Pep Lite by Rally</span>
           </div>
           <h1 id="login-title" class="hero-title">Student Sign-In</h1>
-          <p class="hero-sub">View your personal point balance, claim classroom rewards, and review your history.</p>
+          <p class="hero-sub">Enter your Student ID and 5-digit PIN—or use your personal Magic Link—to access rewards.</p>
         </div>
       </div>
 
       <div class="card card-accent-green">
-        <h2>🎓 Sign In With Your 5-Digit PIN</h2>
-        <label for="student-select">Select Your Name</label>
-        <select id="student-select"><option value="">Loading class roster...</option></select>
-        <label for="student-pin">Your 5-Digit Student PIN</label>
-        <input type="password" id="student-pin" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="Enter 5-digit PIN">
+        <h2>🎓 Sign In With Your Student ID &amp; PIN</h2>
+        <label for="student-id-input">Your Student ID (From Your Teacher)</label>
+        <input type="text" id="student-id-input" placeholder="e.g., STU-101">
+        <label for="student-pin-input">Your 5-Digit PIN</label>
+        <input type="password" id="student-pin-input" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="Enter 5-digit PIN">
         <button class="btn" id="login-btn" onclick="studentLogin()">Open Student Console</button>
       </div>
     </div>
 
-    <!-- FORCED FIRST-LOGIN PIN CLAIM VIEW -->
+    <!-- FORCED FIRST-LOGIN CUSTOM PIN CLAIM -->
     <div id="claim-pin-view" class="hidden">
       <div class="hero-banner">
         <div>
           <div class="hero-top-row">
             <span class="hero-console-tag">Student Console</span>
-            <span class="hero-eyebrow">First-Time Setup</span>
+            <span class="hero-eyebrow">First-Time Account Setup</span>
           </div>
           <h1 class="hero-title">Create Your Personal PIN</h1>
-          <p class="hero-sub">Replace your starter PIN with a private 5-digit PIN that only you know.</p>
+          <p class="hero-sub">Replace your temporary starter PIN with a private 5-digit PIN that only you know.</p>
         </div>
       </div>
 
       <div class="card card-accent-green">
         <h2>🔒 Set Your Private 5-Digit PIN</h2>
         <p style="font-size:13px;color:#3c4043;margin-top:0;line-height:1.5;">
-          Welcome, <strong id="claim-student-name"></strong>! Choose a new 5-digit PIN to protect your points. Your Magic Link will update automatically.
+          Welcome, <strong id="claim-student-id"></strong>! Choose a new 5-digit PIN to protect your points. Your Magic Link will update automatically for your teacher.
         </p>
         <label for="new-pin-1">New 5-Digit PIN</label>
         <input type="password" id="new-pin-1" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="5 digits (e.g., 48291)">
@@ -458,8 +241,8 @@
             <span class="hero-console-tag">Student Console</span>
             <span id="portal-class-label" class="hero-eyebrow">PEP LITE</span>
           </div>
-          <h1 id="student-name" class="hero-title">Student Name</h1>
-          <p class="hero-sub">Earn points through leadership, focus, and collaboration!</p>
+          <h1 id="student-id-display" class="hero-title">Student</h1>
+          <p class="hero-sub">Earn points through classroom leadership, focus, and collaboration!</p>
         </div>
         <div class="balance-pill">
           <div class="balance-label">My Balance</div>
@@ -470,7 +253,7 @@
       <div class="nav-tabs">
         <button class="nav-btn active" onclick="switchView('store', this)">🎁 Rewards Store</button>
         <button class="nav-btn" onclick="switchView('claim', this)">🙋 Request Points</button>
-        <button class="nav-btn" onclick="switchView('history', this)">📜 My Point History</button>
+        <button class="nav-btn" onclick="switchView('history', this)">📜 Session Requests</button>
       </div>
 
       <div id="view-store" class="card card-accent-yellow">
@@ -492,150 +275,114 @@
         <button id="claim-btn" class="btn" onclick="submitClaim()">Submit Point Request</button>
       </div>
 
-      <div id="view-history" class="hidden">
-        <div class="stats-grid">
-          <div class="stat-box">
-            <div id="stat-balance" class="stat-val" style="color:#1e8e3e;">0</div>
-            <div class="stat-lbl">Available</div>
-          </div>
-          <div class="stat-box">
-            <div id="stat-earned" class="stat-val" style="color:#1a73e8;">0</div>
-            <div class="stat-lbl">Total Earned</div>
-          </div>
-          <div class="stat-box">
-            <div id="stat-spent" class="stat-val" style="color:#5f6368;">0</div>
-            <div class="stat-lbl">Redeemed</div>
-          </div>
-        </div>
-
-        <div class="card card-accent-blue">
-          <h2>📜 My Point &amp; Reward History</h2>
-          <div id="history-list"></div>
-        </div>
+      <div id="view-history" class="card card-accent-blue hidden">
+        <h2>📜 Submitted Requests (This Session)</h2>
+        <p style="font-size:12px;color:#5f6368;margin-top:0;">
+          Once your teacher approves a request in their sidebar, your balance at the top updates automatically.
+        </p>
+        <div id="history-list"></div>
       </div>
     </div>
   </main>
 
   <footer>
-    &copy; 2026 Charles Herzek. All rights reserved. &bull; <strong>Pep Lite</strong> by Rally &bull; <a href="privacy.html" target="_blank">Privacy Policy</a>
+    &copy; 2026 Charles Herzek. All rights reserved. &bull; <strong>Pep Lite</strong> by Rally &bull; <a href="help.html" target="_blank">Help Guide</a> &bull; <a href="privacy.html" target="_blank">Privacy Policy</a>
   </footer>
   <div id="toast" class="toast"></div>
 
   <script>
-    const API_URL = 'https://script.google.com/macros/s/AKfycbwPsjtqF_qjgwwv3OrqPMZgzvylEwEOHBNb64B5L9ocl2V6N-iECIStsY_R6PE4Nv6b/exec';
     const params = new URLSearchParams(window.location.search);
     const sheetId = params.get('id');
+    const formActionUrl = params.get('fa');
+    const encodedMap = params.get('em');
     const magicSid = params.get('sid');
     const magicPin = params.get('pin');
+    let entryMap = {};
 
+    try {
+      if (encodedMap) entryMap = JSON.parse(atob(encodedMap));
+    } catch (e) {}
+
+    let feedData = { className: 'Pep Lite Class', students: {}, rewards: [] };
     let activeStudentId = '';
     let activePin = '';
-    let portalState = null;
-    let inFlightMutations = 0;
-    let pollTimer = null;
+    let sessionRequests = [];
 
     window.onload = async () => {
-      if (!sheetId) return showToast('Missing ?id= parameter in URL.');
+      if (!sheetId) return showToast('Missing classroom link parameters (?id=).');
+      await fetchPublicFeed();
+      document.getElementById('login-title').innerText = feedData.className;
 
+      // One-click Magic Link auto-login + immediate URL credential scrub
       if (magicSid && magicPin) {
-        const cleanUrl = `${window.location.pathname}?id=${encodeURIComponent(sheetId)}`;
+        const cleanUrl = `${window.location.pathname}?id=${encodeURIComponent(sheetId)}&fa=${encodeURIComponent(formActionUrl || '')}&em=${encodeURIComponent(encodedMap || '')}`;
         window.history.replaceState({}, document.title, cleanUrl);
-        activeStudentId = magicSid;
-        activePin = magicPin;
-        await authenticateAndRoute();
-        return;
+        await authenticateStudent(magicSid.trim(), magicPin.trim());
       }
-
-      try {
-        const res = await fetch(API_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ sheetId, action: 'getStudentRosterList' })
-        });
-        const json = await res.json();
-        if (!json.ok) throw new Error(json.error);
-
-        document.getElementById('login-title').innerText = json.data.className;
-        const sel = document.getElementById('student-select');
-        sel.innerHTML = '<option value="">-- Choose your name --</option>' +
-          json.data.students.map(s => `<option value="${s.id}">${s.displayName}</option>`).join('');
-      } catch (e) { showToast('Could not load roster: ' + e.message); }
     };
 
-    async function apiCall(payload) {
-      const res = await fetch(API_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-        body: JSON.stringify({ sheetId, studentId: activeStudentId, pin: activePin, ...payload })
+    /**
+     * Fetches ONLY the de-identified Public_Feed tab (Student ID + Balance + PIN Status + Rewards JSON)
+     */
+    async function fetchPublicFeed() {
+      const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json&sheet=Public_Feed`;
+      const res = await fetch(url);
+      const text = await res.text();
+      const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
+      const parsed = JSON.parse(jsonStr);
+      const rows = (parsed.table && parsed.table.rows) || [];
+
+      const students = {};
+      let rewards = [];
+      let className = 'Pep Lite Class';
+
+      rows.forEach((r, idx) => {
+        const c = r.c || [];
+        const sid = c[0] && c[0].v ? String(c[0].v).trim() : '';
+        const bal = c[1] && c[1].v !== null ? Number(c[1].v) : 0;
+        const pinStatus = c[2] && c[2].v ? String(c[2].v).trim() : 'Starter';
+        if (sid) students[sid] = { balance: bal, pinStatus };
+
+        if (idx === 0) {
+          if (c[3] && c[3].v) {
+            try { rewards = JSON.parse(String(c[3].v)); } catch (e) {}
+          }
+          if (c[4] && c[4].v) className = String(c[4].v);
+        }
       });
-      const json = await res.json();
-      if (!json.ok) throw new Error(json.error);
-      return json.data;
+
+      feedData = { className, students, rewards };
     }
 
     async function studentLogin() {
-      const sid = document.getElementById('student-select').value;
-      const pin = document.getElementById('student-pin').value.trim();
-      if (!sid || !/^\d{5}$/.test(pin)) return showToast('Select your name and enter your 5-digit PIN.');
+      const sid = document.getElementById('student-id-input').value.trim();
+      const pin = document.getElementById('student-pin-input').value.trim();
+      await authenticateStudent(sid, pin);
+    }
+
+    async function authenticateStudent(sid, pin) {
+      if (!sid || !/^\d{5}$/.test(pin)) {
+        return showToast('Enter your Student ID and 5-digit PIN.');
+      }
+
+      if (!(sid in feedData.students)) {
+        await fetchPublicFeed();
+        if (!(sid in feedData.students)) {
+          return showToast('Student ID not found. Make sure your teacher published Public_Feed.');
+        }
+      }
 
       activeStudentId = sid;
       activePin = pin;
-      await authenticateAndRoute();
-    }
-
-    async function authenticateAndRoute() {
-      const btn = document.getElementById('login-btn');
-      if (btn) { btn.disabled = true; btn.innerText = 'Signing in...'; }
-
-      try {
-        const data = await apiCall({ action: 'getStudentPortal' });
-        applyPortalResponse(data);
-      } catch (e) {
-        showToast(e.message);
-        document.getElementById('login-view').classList.remove('hidden');
-      } finally {
-        if (btn) { btn.disabled = false; btn.innerText = 'Open Student Console'; }
-      }
-    }
-
-    function applyPortalResponse(data) {
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('switch-student-btn').classList.remove('hidden');
 
-      if (data.mustChangePin) {
-        document.getElementById('claim-student-name').innerText = data.student.name;
+      const record = feedData.students[sid];
+      if ((record.pinStatus || 'Starter').toLowerCase() === 'starter') {
+        document.getElementById('claim-student-id').innerText = sid;
         document.getElementById('claim-pin-view').classList.remove('hidden');
       } else {
-        document.getElementById('claim-pin-view').classList.add('hidden');
-        document.getElementById('portal-view').classList.remove('hidden');
-        document.getElementById('refresh-btn').classList.remove('hidden');
-        renderPortal(data);
-        startSafeStudentPolling();
-      }
-    }
-
-    function startSafeStudentPolling() {
-      if (pollTimer) clearInterval(pollTimer);
-      pollTimer = setInterval(async () => {
-        if (document.hidden || inFlightMutations > 0) return;
-        try {
-          const freshData = await apiCall({ action: 'getStudentPortal' });
-          if (inFlightMutations === 0 && !freshData.mustChangePin) renderPortal(freshData);
-        } catch (e) {}
-      }, 20000);
-    }
-
-    async function manualRefresh() {
-      const btn = document.getElementById('refresh-btn');
-      btn.disabled = true; btn.innerText = 'Syncing...';
-      try {
-        const freshData = await apiCall({ action: 'getStudentPortal' });
-        renderPortal(freshData);
-        showToast('Balance synced!');
-      } catch (e) {
-        showToast(e.message);
-      } finally {
-        btn.disabled = false; btn.innerText = '↻ Refresh';
+        openStudentStore();
       }
     }
 
@@ -644,15 +391,18 @@
       const p2 = document.getElementById('new-pin-2').value.trim();
       if (!/^\d{5}$/.test(p1)) return showToast('New PIN must be exactly 5 digits.');
       if (p1 !== p2) return showToast('PINs do not match.');
+      if (p1 === activePin) return showToast('Choose a new PIN different from your starter PIN.');
 
       const btn = document.getElementById('save-pin-btn');
-      btn.disabled = true; btn.innerText = 'Updating PIN & Magic Link...';
+      btn.disabled = true; btn.innerText = 'Saving Personal PIN...';
 
       try {
-        const portalData = await apiCall({ action: 'claimNewStudentPin', newPin: p1 });
+        await postToTeacherBridge('ChangePin', p1, 0);
         activePin = p1;
+        feedData.students[activeStudentId].pinStatus = 'Claimed';
         showToast('Personal 5-digit PIN saved!');
-        applyPortalResponse(portalData);
+        document.getElementById('claim-pin-view').classList.add('hidden');
+        openStudentStore();
       } catch (e) {
         showToast(e.message);
       } finally {
@@ -660,70 +410,92 @@
       }
     }
 
-    function renderPortal(data) {
-      portalState = data;
-      const currentBalance = data.student.balance;
-      document.getElementById('portal-class-label').innerText = (data.className || 'PEP LITE').toUpperCase();
-      document.getElementById('student-name').innerText = data.student.name;
-      document.getElementById('student-balance').innerText = currentBalance;
+    function openStudentStore() {
+      document.getElementById('portal-view').classList.remove('hidden');
+      document.getElementById('refresh-btn').classList.remove('hidden');
+      renderPortal();
+    }
 
-      document.getElementById('stat-balance').innerText = currentBalance;
-      document.getElementById('stat-earned').innerText = data.student.earned ?? currentBalance;
-      document.getElementById('stat-spent').innerText = data.student.spent ?? 0;
+    async function refreshBalance() {
+      const btn = document.getElementById('refresh-btn');
+      btn.disabled = true; btn.innerText = 'Syncing...';
+      try {
+        await fetchPublicFeed();
+        renderPortal();
+        showToast('Balance synced!');
+      } catch (e) {
+        showToast('Could not refresh balance.');
+      } finally {
+        btn.disabled = false; btn.innerText = '↻ Sync Balance';
+      }
+    }
+
+    function renderPortal() {
+      const record = feedData.students[activeStudentId] || { balance: 0 };
+      const bal = record.balance;
+      document.getElementById('portal-class-label').innerText = feedData.className.toUpperCase();
+      document.getElementById('student-id-display').innerText = `ID: ${activeStudentId}`;
+      document.getElementById('student-balance').innerText = bal;
 
       const rewContainer = document.getElementById('rewards-list');
-      rewContainer.innerHTML = data.rewards.length ? data.rewards.map(r => `
+      rewContainer.innerHTML = feedData.rewards.length ? feedData.rewards.map(r => `
         <div class="reward-item">
           <div>
             <div style="font-weight:600;font-size:15px;">${r.name}</div>
             <div style="font-size:12px;color:#5f6368;margin-top:2px;">${r.desc || ''}</div>
           </div>
-          <button class="btn-redeem" ${currentBalance >= r.cost ? '' : 'disabled'}
+          <button class="btn-redeem" ${bal >= r.cost ? '' : 'disabled'}
             onclick="redeemReward('${r.name.replace(/'/g, "\\'")}', ${r.cost})">${r.cost} pts</button>
         </div>
       `).join('') : '<p style="color:#5f6368;font-size:13px;">No rewards available right now.</p>';
 
-      document.getElementById('history-list').innerHTML = data.history.length ? data.history.map(tx => `
+      const histContainer = document.getElementById('history-list');
+      histContainer.innerHTML = sessionRequests.length ? sessionRequests.map(tx => `
         <div class="hist-item">
           <div>
-            <div style="font-size:13px;font-weight:600;">${tx.label}${tx.status === 'Pending' ? '<span class="pill-pending">Pending</span>' : ''}</div>
-            <div style="font-size:11px;color:#5f6368;margin-top:2px;">${tx.date}${tx.actor ? ' &bull; ' + tx.actor : ''}</div>
+            <div style="font-size:13px;font-weight:600;">${tx.label}<span class="pill-pending">Sent</span></div>
+            <div style="font-size:11px;color:#5f6368;margin-top:2px;">${tx.time}</div>
           </div>
-          <div style="font-weight:700;font-size:14px;white-space:nowrap;color:${tx.points >= 0 ? '#137333' : '#c5221f'};">
+          <div style="font-weight:700;font-size:14px;color:${tx.points >= 0 ? '#137333' : '#b06000'};">
             ${tx.points >= 0 ? '+' : ''}${tx.points} pts
           </div>
         </div>
-      `).join('') : '<p style="color:#5f6368;font-size:13px;">No point activity yet.</p>';
+      `).join('') : '<p style="color:#5f6368;font-size:13px;">No requests submitted in this session yet.</p>';
+    }
+
+    async function postToTeacherBridge(type, details, points) {
+      if (!formActionUrl || !entryMap.studentId) {
+        throw new Error('Missing classroom bridge link. Ask your teacher for the updated Student Console URL.');
+      }
+
+      const body = new URLSearchParams();
+      body.append(entryMap.studentId, activeStudentId);
+      body.append(entryMap.pin, activePin);
+      body.append(entryMap.type, type);
+      body.append(entryMap.details, details);
+      body.append(entryMap.points, String(Math.abs(points)));
+
+      await fetch(formActionUrl, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: body.toString()
+      });
     }
 
     async function redeemReward(itemName, cost) {
       if (!confirm(`Request "${itemName}" for ${cost} points?`)) return;
-
-      const snapshot = JSON.parse(JSON.stringify(portalState));
-      portalState.history.unshift({
-        date: 'Just now',
-        label: itemName,
-        actor: 'Awaiting Approval',
-        points: -Math.abs(cost),
-        status: 'Pending'
-      });
-      renderPortal(portalState);
-      showToast('Redemption request sent to your teachers!');
-
-      inFlightMutations++;
       try {
-        const authoritativeData = await apiCall({
-          action: 'submitStudentRequest',
-          type: 'Redeem',
-          details: itemName,
-          points: cost
+        await postToTeacherBridge('Redeem', itemName, cost);
+        sessionRequests.unshift({
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          label: `Redeem: ${itemName}`,
+          points: -Math.abs(cost)
         });
-        renderPortal(authoritativeData);
+        renderPortal();
+        showToast('Redemption request sent to your teacher!');
       } catch (e) {
-        renderPortal(snapshot);
         showToast(e.message);
-      } finally {
-        inFlightMutations = Math.max(0, inFlightMutations - 1);
       }
     }
 
@@ -733,33 +505,18 @@
       if (!note) return showToast('Please describe what you did first.');
 
       const details = `${reason} — "${note}"`;
-      const snapshot = JSON.parse(JSON.stringify(portalState));
-
-      portalState.history.unshift({
-        date: 'Just now',
-        label: details,
-        actor: 'Awaiting Approval',
-        points: Number(pts),
-        status: 'Pending'
-      });
-      document.getElementById('claim-note').value = '';
-      renderPortal(portalState);
-      showToast('Point request submitted!');
-
-      inFlightMutations++;
       try {
-        const authoritativeData = await apiCall({
-          action: 'submitStudentRequest',
-          type: 'Claim',
-          details,
+        await postToTeacherBridge('Claim', details, Number(pts));
+        sessionRequests.unshift({
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          label: details,
           points: Number(pts)
         });
-        renderPortal(authoritativeData);
+        document.getElementById('claim-note').value = '';
+        renderPortal();
+        showToast('Point request sent to your teacher!');
       } catch (e) {
-        renderPortal(snapshot);
         showToast(e.message);
-      } finally {
-        inFlightMutations = Math.max(0, inFlightMutations - 1);
       }
     }
 
@@ -770,8 +527,14 @@
     }
 
     function logout() {
-      if (pollTimer) clearInterval(pollTimer);
-      window.location.href = `${window.location.pathname}?id=${encodeURIComponent(sheetId)}`;
+      activeStudentId = '';
+      activePin = '';
+      sessionRequests = [];
+      document.getElementById('portal-view').classList.add('hidden');
+      document.getElementById('claim-pin-view').classList.add('hidden');
+      document.getElementById('refresh-btn').classList.add('hidden');
+      document.getElementById('switch-student-btn').classList.add('hidden');
+      document.getElementById('login-view').classList.remove('hidden');
     }
 
     function showToast(msg) {
