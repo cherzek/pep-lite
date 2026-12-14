@@ -300,7 +300,9 @@
     let entryMap = {};
 
     try {
-      if (encodedMap) entryMap = JSON.parse(atob(encodedMap));
+      if (encodedMap) {
+        entryMap = JSON.parse(atob(encodedMap.replace(/-/g, '+').replace(/_/g, '/')));
+      }
     } catch (e) {}
 
     let feedData = { className: 'Pep Lite Class', students: {}, rewards: [] };
