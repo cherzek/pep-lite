@@ -57,7 +57,6 @@
       padding: 3px 9px; border-radius: 999px;
     }
 
-    .header-actions { display: flex; align-items: center; gap: 8px; }
     .btn-ghost {
       background: transparent; border: 1px solid var(--border); color: var(--muted);
       padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 500; cursor: pointer;
@@ -69,7 +68,7 @@
     .hero-banner {
       background: linear-gradient(135deg, #34A853 0%, #1e8e3e 100%);
       color: white; border-radius: 12px; padding: 22px 24px; margin-bottom: 18px;
-      box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      box-shadow: var(--shadow-sm);
     }
     .hero-top-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .hero-console-tag {
@@ -79,13 +78,6 @@
     .hero-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.95; }
     .hero-title { font-size: 22px; font-weight: 700; margin: 0; }
     .hero-sub { font-size: 13px; opacity: 0.92; margin: 6px 0 0 0; }
-
-    .balance-pill {
-      text-align: center; background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35); padding: 12px 18px; border-radius: 12px; min-width: 104px;
-    }
-    .balance-label { font-size: 10px; font-weight: 700; text-transform: uppercase; }
-    .balance-num { font-size: 30px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
 
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -116,6 +108,13 @@
     .btn:hover:not(:disabled) { background: #137333; }
     .btn:disabled { background: #dadce0; color: #80868b; cursor: not-allowed; }
 
+    .btn-secondary {
+      width: 100%; padding: 10px 16px; background: #f1f3f4; color: var(--text);
+      border: 1px solid var(--border); border-radius: 8px; font-weight: 600; font-size: 13px;
+      cursor: pointer; margin-top: 8px;
+    }
+    .btn-secondary:hover { background: #e8eaed; }
+
     .nav-tabs {
       display: flex; gap: 6px; background: var(--surface); padding: 6px;
       border-radius: 10px; border: 1px solid var(--border); margin-bottom: 16px;
@@ -125,16 +124,6 @@
       font-weight: 600; color: var(--muted); cursor: pointer; font-size: 13px;
     }
     .nav-btn.active { background: #e6f4ea; color: #137333; }
-
-    .reward-item {
-      display: flex; justify-content: space-between; align-items: center; gap: 12px;
-      padding: 14px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px;
-    }
-    .btn-redeem {
-      padding: 9px 16px; background: var(--green-dark); color: white; border: none;
-      border-radius: 8px; font-weight: 600; font-size: 13px; cursor: pointer; white-space: nowrap;
-    }
-    .btn-redeem:disabled { background: #f1f3f4; color: #9aa0a6; cursor: not-allowed; }
 
     .hist-item {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -176,10 +165,7 @@
         <span class="brand-badge">by Rally</span>
         <span class="role-pill">Student Console</span>
       </a>
-      <div class="header-actions">
-        <button id="refresh-btn" class="btn-ghost hidden" onclick="refreshBalance()">↻ Sync Balance</button>
-        <button id="switch-student-btn" class="btn-ghost hidden" onclick="logout()">Sign Out</button>
-      </div>
+      <button id="switch-student-btn" class="btn-ghost hidden" onclick="logout()">Sign Out</button>
     </div>
   </header>
 
@@ -187,14 +173,12 @@
     <!-- STUDENT LOGIN GATE -->
     <div id="login-view">
       <div class="hero-banner">
-        <div>
-          <div class="hero-top-row">
-            <span class="hero-console-tag">Student Console</span>
-            <span class="hero-eyebrow">Pep Lite by Rally</span>
-          </div>
-          <h1 id="login-title" class="hero-title">Student Sign-In</h1>
-          <p class="hero-sub">Enter your Student ID and 5-digit PIN—or use your personal Magic Link—to access rewards.</p>
+        <div class="hero-top-row">
+          <span class="hero-console-tag">Student Console</span>
+          <span class="hero-eyebrow">Pep Lite by Rally</span>
         </div>
+        <h1 id="login-title" class="hero-title">Student Sign-In</h1>
+        <p class="hero-sub">Enter your Student ID and 5-digit PIN—or open your personal Magic Link—to submit requests.</p>
       </div>
 
       <div class="card card-accent-green">
@@ -203,62 +187,62 @@
         <input type="text" id="student-id-input" placeholder="e.g., STU-101">
         <label for="student-pin-input">Your 5-Digit PIN</label>
         <input type="password" id="student-pin-input" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="Enter 5-digit PIN">
-        <button class="btn" id="login-btn" onclick="studentLogin()">Open Student Console</button>
+        <button class="btn" onclick="studentLogin()">Open Student Console</button>
       </div>
     </div>
 
-    <!-- FORCED FIRST-LOGIN CUSTOM PIN CLAIM -->
+    <!-- FIRST-LOGIN CUSTOM PIN CLAIM -->
     <div id="claim-pin-view" class="hidden">
       <div class="hero-banner">
-        <div>
-          <div class="hero-top-row">
-            <span class="hero-console-tag">Student Console</span>
-            <span class="hero-eyebrow">First-Time Account Setup</span>
-          </div>
-          <h1 class="hero-title">Create Your Personal PIN</h1>
-          <p class="hero-sub">Replace your temporary starter PIN with a private 5-digit PIN that only you know.</p>
+        <div class="hero-top-row">
+          <span class="hero-console-tag">Student Console</span>
+          <span class="hero-eyebrow">First-Time Account Setup</span>
         </div>
+        <h1 class="hero-title">Create Your Personal PIN</h1>
+        <p class="hero-sub">Replace your temporary starter PIN with a private 5-digit PIN that only you know.</p>
       </div>
 
       <div class="card card-accent-green">
         <h2>🔒 Set Your Private 5-Digit PIN</h2>
         <p style="font-size:13px;color:#3c4043;margin-top:0;line-height:1.5;">
-          Welcome, <strong id="claim-student-id"></strong>! Choose a new 5-digit PIN to protect your points. Your Magic Link will update automatically for your teacher.
+          Welcome, <strong id="claim-student-id"></strong>! Choose a new 5-digit PIN to protect your points. Your Magic Link updates automatically for your teacher.
         </p>
         <label for="new-pin-1">New 5-Digit PIN</label>
         <input type="password" id="new-pin-1" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="5 digits (e.g., 48291)">
         <label for="new-pin-2">Confirm New 5-Digit PIN</label>
         <input type="password" id="new-pin-2" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="Re-enter 5 digits">
         <button class="btn" id="save-pin-btn" onclick="saveClaimedPin()">Save My PIN &amp; Enter Console</button>
+        <button class="btn-secondary" onclick="openStudentPortal()">I Already Set My PIN — Continue</button>
       </div>
     </div>
 
     <!-- STUDENT PORTAL -->
     <div id="portal-view" class="hidden">
       <div class="hero-banner">
-        <div>
-          <div class="hero-top-row">
-            <span class="hero-console-tag">Student Console</span>
-            <span id="portal-class-label" class="hero-eyebrow">PEP LITE</span>
-          </div>
-          <h1 id="student-id-display" class="hero-title">Student</h1>
-          <p class="hero-sub">Earn points through classroom leadership, focus, and collaboration!</p>
+        <div class="hero-top-row">
+          <span class="hero-console-tag">Student Console</span>
+          <span id="portal-class-label" class="hero-eyebrow">PEP LITE</span>
         </div>
-        <div class="balance-pill">
-          <div class="balance-label">My Balance</div>
-          <div id="student-balance" class="balance-num">--</div>
-        </div>
+        <h1 id="student-id-display" class="hero-title">Student</h1>
+        <p class="hero-sub">Redeem classroom rewards or request points for positive contributions!</p>
       </div>
 
       <div class="nav-tabs">
-        <button class="nav-btn active" onclick="switchView('store', this)">🎁 Rewards Store</button>
+        <button class="nav-btn active" onclick="switchView('store', this)">🎁 Redeem Reward</button>
         <button class="nav-btn" onclick="switchView('claim', this)">🙋 Request Points</button>
-        <button class="nav-btn" onclick="switchView('history', this)">📜 Session Requests</button>
+        <button class="nav-btn" onclick="switchView('history', this)">📜 Session Log</button>
       </div>
 
       <div id="view-store" class="card card-accent-yellow">
-        <h2>Available Classroom Rewards</h2>
-        <div id="rewards-list"></div>
+        <h2>Redeem a Classroom Reward</h2>
+        <p style="font-size:12px;color:#5f6368;margin-top:0;">
+          Enter the reward name and point cost posted by your teacher. Your teacher will verify your balance and approve in their console.
+        </p>
+        <label for="redeem-item">Reward Name</label>
+        <input type="text" id="redeem-item" placeholder="e.g., Homework Pass or DJ for the Day">
+        <label for="redeem-cost">Point Cost</label>
+        <input type="number" id="redeem-cost" min="1" placeholder="e.g., 15">
+        <button class="btn" onclick="submitRedemption()">Send Redemption Request</button>
       </div>
 
       <div id="view-claim" class="card card-accent-green hidden">
@@ -272,13 +256,13 @@
         </select>
         <label for="claim-note">What Did You Do?</label>
         <textarea id="claim-note" rows="3" placeholder="Briefly describe your positive contribution..."></textarea>
-        <button id="claim-btn" class="btn" onclick="submitClaim()">Submit Point Request</button>
+        <button class="btn" onclick="submitClaim()">Submit Point Request</button>
       </div>
 
       <div id="view-history" class="card card-accent-blue hidden">
         <h2>📜 Submitted Requests (This Session)</h2>
         <p style="font-size:12px;color:#5f6368;margin-top:0;">
-          Once your teacher approves a request in their sidebar, your balance at the top updates automatically.
+          All requests are verified against your 5-digit PIN and sent straight to your teacher's Approval Queue.
         </p>
         <div id="history-list"></div>
       </div>
@@ -292,11 +276,12 @@
 
   <script>
     const params = new URLSearchParams(window.location.search);
-    const sheetId = params.get('id');
+    const classTitle = params.get('cls') || 'Pep Lite Class';
     const formActionUrl = params.get('fa');
     const encodedMap = params.get('em');
     const magicSid = params.get('sid');
     const magicPin = params.get('pin');
+    const magicStatus = params.get('st') || 'Starter';
     let entryMap = {};
 
     try {
@@ -305,73 +290,33 @@
       }
     } catch (e) {}
 
-    let feedData = { className: 'Pep Lite Class', students: {}, rewards: [] };
     let activeStudentId = '';
     let activePin = '';
     let sessionRequests = [];
 
-    window.onload = async () => {
-      if (!sheetId) return showToast('Missing classroom link parameters (?id=).');
-      await fetchPublicFeed();
-      document.getElementById('login-title').innerText = feedData.className;
+    window.onload = () => {
+      document.getElementById('login-title').innerText = classTitle;
+      if (!formActionUrl || !entryMap.studentId) {
+        return showToast('Missing classroom bridge link. Ask your teacher for the Student Console URL.');
+      }
 
       // One-click Magic Link auto-login + immediate URL credential scrub
       if (magicSid && magicPin) {
-        const cleanUrl = `${window.location.pathname}?id=${encodeURIComponent(sheetId)}&fa=${encodeURIComponent(formActionUrl || '')}&em=${encodeURIComponent(encodedMap || '')}`;
+        const cleanUrl = `${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl)}&em=${encodeURIComponent(encodedMap || '')}`;
         window.history.replaceState({}, document.title, cleanUrl);
-        await authenticateStudent(magicSid.trim(), magicPin.trim());
+        authenticateStudent(magicSid.trim(), magicPin.trim(), magicStatus);
       }
     };
 
-    /**
-     * Fetches ONLY the de-identified Public_Feed tab (Student ID + Balance + PIN Status + Rewards JSON)
-     */
-    async function fetchPublicFeed() {
-      const url = `https://docs.google.com/spreadsheets/d/${encodeURIComponent(sheetId)}/gviz/tq?tqx=out:json&sheet=Public_Feed`;
-      const res = await fetch(url);
-      const text = await res.text();
-      const jsonStr = text.substring(text.indexOf('{'), text.lastIndexOf('}') + 1);
-      const parsed = JSON.parse(jsonStr);
-      const rows = (parsed.table && parsed.table.rows) || [];
-
-      const students = {};
-      let rewards = [];
-      let className = 'Pep Lite Class';
-
-      rows.forEach((r, idx) => {
-        const c = r.c || [];
-        const sid = c[0] && c[0].v ? String(c[0].v).trim() : '';
-        const bal = c[1] && c[1].v !== null ? Number(c[1].v) : 0;
-        const pinStatus = c[2] && c[2].v ? String(c[2].v).trim() : 'Starter';
-        if (sid) students[sid] = { balance: bal, pinStatus };
-
-        if (idx === 0) {
-          if (c[3] && c[3].v) {
-            try { rewards = JSON.parse(String(c[3].v)); } catch (e) {}
-          }
-          if (c[4] && c[4].v) className = String(c[4].v);
-        }
-      });
-
-      feedData = { className, students, rewards };
-    }
-
-    async function studentLogin() {
+    function studentLogin() {
       const sid = document.getElementById('student-id-input').value.trim();
       const pin = document.getElementById('student-pin-input').value.trim();
-      await authenticateStudent(sid, pin);
+      authenticateStudent(sid, pin, 'Claimed');
     }
 
-    async function authenticateStudent(sid, pin) {
+    function authenticateStudent(sid, pin, status) {
       if (!sid || !/^\d{5}$/.test(pin)) {
         return showToast('Enter your Student ID and 5-digit PIN.');
-      }
-
-      if (!(sid in feedData.students)) {
-        await fetchPublicFeed();
-        if (!(sid in feedData.students)) {
-          return showToast('Student ID not found. Make sure your teacher published Public_Feed.');
-        }
       }
 
       activeStudentId = sid;
@@ -379,12 +324,11 @@
       document.getElementById('login-view').classList.add('hidden');
       document.getElementById('switch-student-btn').classList.remove('hidden');
 
-      const record = feedData.students[sid];
-      if ((record.pinStatus || 'Starter').toLowerCase() === 'starter') {
+      if (String(status).toLowerCase() === 'starter') {
         document.getElementById('claim-student-id').innerText = sid;
         document.getElementById('claim-pin-view').classList.remove('hidden');
       } else {
-        openStudentStore();
+        openStudentPortal();
       }
     }
 
@@ -401,10 +345,9 @@
       try {
         await postToTeacherBridge('ChangePin', p1, 0);
         activePin = p1;
-        feedData.students[activeStudentId].pinStatus = 'Claimed';
         showToast('Personal 5-digit PIN saved!');
         document.getElementById('claim-pin-view').classList.add('hidden');
-        openStudentStore();
+        openStudentPortal();
       } catch (e) {
         showToast(e.message);
       } finally {
@@ -412,44 +355,15 @@
       }
     }
 
-    function openStudentStore() {
+    function openStudentPortal() {
+      document.getElementById('claim-pin-view').classList.add('hidden');
       document.getElementById('portal-view').classList.remove('hidden');
-      document.getElementById('refresh-btn').classList.remove('hidden');
       renderPortal();
     }
 
-    async function refreshBalance() {
-      const btn = document.getElementById('refresh-btn');
-      btn.disabled = true; btn.innerText = 'Syncing...';
-      try {
-        await fetchPublicFeed();
-        renderPortal();
-        showToast('Balance synced!');
-      } catch (e) {
-        showToast('Could not refresh balance.');
-      } finally {
-        btn.disabled = false; btn.innerText = '↻ Sync Balance';
-      }
-    }
-
     function renderPortal() {
-      const record = feedData.students[activeStudentId] || { balance: 0 };
-      const bal = record.balance;
-      document.getElementById('portal-class-label').innerText = feedData.className.toUpperCase();
+      document.getElementById('portal-class-label').innerText = classTitle.toUpperCase();
       document.getElementById('student-id-display').innerText = `ID: ${activeStudentId}`;
-      document.getElementById('student-balance').innerText = bal;
-
-      const rewContainer = document.getElementById('rewards-list');
-      rewContainer.innerHTML = feedData.rewards.length ? feedData.rewards.map(r => `
-        <div class="reward-item">
-          <div>
-            <div style="font-weight:600;font-size:15px;">${r.name}</div>
-            <div style="font-size:12px;color:#5f6368;margin-top:2px;">${r.desc || ''}</div>
-          </div>
-          <button class="btn-redeem" ${bal >= r.cost ? '' : 'disabled'}
-            onclick="redeemReward('${r.name.replace(/'/g, "\\'")}', ${r.cost})">${r.cost} pts</button>
-        </div>
-      `).join('') : '<p style="color:#5f6368;font-size:13px;">No rewards available right now.</p>';
 
       const histContainer = document.getElementById('history-list');
       histContainer.innerHTML = sessionRequests.length ? sessionRequests.map(tx => `
@@ -485,15 +399,20 @@
       });
     }
 
-    async function redeemReward(itemName, cost) {
-      if (!confirm(`Request "${itemName}" for ${cost} points?`)) return;
+    async function submitRedemption() {
+      const itemName = document.getElementById('redeem-item').value.trim();
+      const cost = Math.abs(Number(document.getElementById('redeem-cost').value));
+      if (!itemName || !cost) return showToast('Enter both the reward name and point cost.');
+
       try {
         await postToTeacherBridge('Redeem', itemName, cost);
         sessionRequests.unshift({
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           label: `Redeem: ${itemName}`,
-          points: -Math.abs(cost)
+          points: -cost
         });
+        document.getElementById('redeem-item').value = '';
+        document.getElementById('redeem-cost').value = '';
         renderPortal();
         showToast('Redemption request sent to your teacher!');
       } catch (e) {
@@ -534,7 +453,6 @@
       sessionRequests = [];
       document.getElementById('portal-view').classList.add('hidden');
       document.getElementById('claim-pin-view').classList.add('hidden');
-      document.getElementById('refresh-btn').classList.add('hidden');
       document.getElementById('switch-student-btn').classList.add('hidden');
       document.getElementById('login-view').classList.remove('hidden');
     }
