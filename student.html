@@ -68,7 +68,7 @@
     .hero-banner {
       background: linear-gradient(135deg, #34A853 0%, #1e8e3e 100%);
       color: white; border-radius: 12px; padding: 22px 24px; margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
+      box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center; gap: 16px;
     }
     .hero-top-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
     .hero-console-tag {
@@ -78,6 +78,13 @@
     .hero-eyebrow { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px; opacity: 0.95; }
     .hero-title { font-size: 22px; font-weight: 700; margin: 0; }
     .hero-sub { font-size: 13px; opacity: 0.92; margin: 6px 0 0 0; }
+
+    .balance-pill {
+      text-align: center; background: rgba(255, 255, 255, 0.22);
+      border: 1px solid rgba(255, 255, 255, 0.35); padding: 12px 18px; border-radius: 12px; min-width: 108px;
+    }
+    .balance-label { font-size: 10px; font-weight: 700; text-transform: uppercase; }
+    .balance-num { font-size: 28px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
 
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
@@ -114,6 +121,11 @@
       cursor: pointer; margin-top: 8px;
     }
     .btn-secondary:hover { background: #e8eaed; }
+
+    .reward-preview {
+      background: #f8f9fa; border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px 14px; margin-bottom: 14px; font-size: 13px; color: #3c4043;
+    }
 
     .nav-tabs {
       display: flex; gap: 6px; background: var(--surface); padding: 6px;
@@ -173,12 +185,14 @@
     <!-- STUDENT LOGIN GATE -->
     <div id="login-view">
       <div class="hero-banner">
-        <div class="hero-top-row">
-          <span class="hero-console-tag">Student Console</span>
-          <span class="hero-eyebrow">Pep Lite by Rally</span>
+        <div>
+          <div class="hero-top-row">
+            <span class="hero-console-tag">Student Console</span>
+            <span class="hero-eyebrow">Pep Lite by Rally</span>
+          </div>
+          <h1 id="login-title" class="hero-title">Student Sign-In</h1>
+          <p class="hero-sub">Enter your Student ID and 5-digit PIN—or open your personal Magic Link—to submit requests.</p>
         </div>
-        <h1 id="login-title" class="hero-title">Student Sign-In</h1>
-        <p class="hero-sub">Enter your Student ID and 5-digit PIN—or open your personal Magic Link—to submit requests.</p>
       </div>
 
       <div class="card card-accent-green">
@@ -194,12 +208,14 @@
     <!-- FIRST-LOGIN CUSTOM PIN CLAIM -->
     <div id="claim-pin-view" class="hidden">
       <div class="hero-banner">
-        <div class="hero-top-row">
-          <span class="hero-console-tag">Student Console</span>
-          <span class="hero-eyebrow">First-Time Account Setup</span>
+        <div>
+          <div class="hero-top-row">
+            <span class="hero-console-tag">Student Console</span>
+            <span class="hero-eyebrow">First-Time Account Setup</span>
+          </div>
+          <h1 class="hero-title">Create Your Personal PIN</h1>
+          <p class="hero-sub">Replace your temporary starter PIN with a private 5-digit PIN that only you know.</p>
         </div>
-        <h1 class="hero-title">Create Your Personal PIN</h1>
-        <p class="hero-sub">Replace your temporary starter PIN with a private 5-digit PIN that only you know.</p>
       </div>
 
       <div class="card card-accent-green">
@@ -219,12 +235,18 @@
     <!-- STUDENT PORTAL -->
     <div id="portal-view" class="hidden">
       <div class="hero-banner">
-        <div class="hero-top-row">
-          <span class="hero-console-tag">Student Console</span>
-          <span id="portal-class-label" class="hero-eyebrow">PEP LITE</span>
+        <div>
+          <div class="hero-top-row">
+            <span class="hero-console-tag">Student Console</span>
+            <span id="portal-class-label" class="hero-eyebrow">PEP LITE</span>
+          </div>
+          <h1 id="student-id-display" class="hero-title">Student</h1>
+          <p class="hero-sub">Redeem classroom rewards or request points for positive contributions!</p>
         </div>
-        <h1 id="student-id-display" class="hero-title">Student</h1>
-        <p class="hero-sub">Redeem classroom rewards or request points for positive contributions!</p>
+        <div id="balance-pill-box" class="balance-pill">
+          <div class="balance-label">My Balance</div>
+          <div id="student-balance" class="balance-num">--</div>
+        </div>
       </div>
 
       <div class="nav-tabs">
@@ -235,14 +257,23 @@
 
       <div id="view-store" class="card card-accent-yellow">
         <h2>Redeem a Classroom Reward</h2>
-        <p style="font-size:12px;color:#5f6368;margin-top:0;">
-          Enter the reward name and point cost posted by your teacher. Your teacher will verify your balance and approve in their console.
-        </p>
-        <label for="redeem-item">Reward Name</label>
-        <input type="text" id="redeem-item" placeholder="e.g., Homework Pass or DJ for the Day">
-        <label for="redeem-cost">Point Cost</label>
-        <input type="number" id="redeem-cost" min="1" placeholder="e.g., 15">
-        <button class="btn" onclick="submitRedemption()">Send Redemption Request</button>
+        <div id="dropdown-store-box">
+          <label for="reward-select">Choose Available Reward</label>
+          <select id="reward-select" onchange="onRewardSelectChange()"></select>
+          <div id="reward-desc-box" class="reward-preview"></div>
+          <button id="redeem-dropdown-btn" class="btn" onclick="submitDropdownRedemption()">Send Redemption Request</button>
+        </div>
+
+        <div id="manual-store-box" class="hidden">
+          <p style="font-size:12px;color:#5f6368;margin-top:0;">
+            Enter the reward name and point cost posted by your teacher.
+          </p>
+          <label for="redeem-item">Reward Name</label>
+          <input type="text" id="redeem-item" placeholder="e.g., Homework Pass">
+          <label for="redeem-cost">Point Cost</label>
+          <input type="number" id="redeem-cost" min="1" placeholder="e.g., 15">
+          <button class="btn" onclick="submitManualRedemption()">Send Redemption Request</button>
+        </div>
       </div>
 
       <div id="view-claim" class="card card-accent-green hidden">
@@ -279,19 +310,30 @@
     const classTitle = params.get('cls') || 'Pep Lite Class';
     const formActionUrl = params.get('fa');
     const encodedMap = params.get('em');
+    const encodedRewards = params.get('rw');
     const magicSid = params.get('sid');
     const magicPin = params.get('pin');
     const magicStatus = params.get('st') || 'Starter';
-    let entryMap = {};
+    const magicBal = params.get('bal');
 
-    try {
-      if (encodedMap) {
-        entryMap = JSON.parse(atob(encodedMap.replace(/-/g, '+').replace(/_/g, '/')));
+    let entryMap = {};
+    let rewardsMenu = [];
+
+    function decodeBase64Json(str, fallback) {
+      if (!str) return fallback;
+      try {
+        return JSON.parse(atob(str.replace(/-/g, '+').replace(/_/g, '/')));
+      } catch (e) {
+        return fallback;
       }
-    } catch (e) {}
+    }
+
+    entryMap = decodeBase64Json(encodedMap, {});
+    rewardsMenu = decodeBase64Json(encodedRewards, []);
 
     let activeStudentId = '';
     let activePin = '';
+    let knownBalance = null;
     let sessionRequests = [];
 
     window.onload = () => {
@@ -300,10 +342,10 @@
         return showToast('Missing classroom bridge link. Ask your teacher for the Student Console URL.');
       }
 
-      // One-click Magic Link auto-login + immediate URL credential scrub
       if (magicSid && magicPin) {
-        const cleanUrl = `${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl)}&em=${encodeURIComponent(encodedMap || '')}`;
+        const cleanUrl = `${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl)}&em=${encodeURIComponent(encodedMap || '')}&rw=${encodeURIComponent(encodedRewards || '')}`;
         window.history.replaceState({}, document.title, cleanUrl);
+        knownBalance = magicBal !== null ? Number(magicBal) : null;
         authenticateStudent(magicSid.trim(), magicPin.trim(), magicStatus);
       }
     };
@@ -311,6 +353,7 @@
     function studentLogin() {
       const sid = document.getElementById('student-id-input').value.trim();
       const pin = document.getElementById('student-pin-input').value.trim();
+      knownBalance = null;
       authenticateStudent(sid, pin, 'Claimed');
     }
 
@@ -358,12 +401,56 @@
     function openStudentPortal() {
       document.getElementById('claim-pin-view').classList.add('hidden');
       document.getElementById('portal-view').classList.remove('hidden');
+      populateRewardsDropdown();
       renderPortal();
+    }
+
+    function populateRewardsDropdown() {
+      const dropdownBox = document.getElementById('dropdown-store-box');
+      const manualBox = document.getElementById('manual-store-box');
+      const select = document.getElementById('reward-select');
+
+      if (rewardsMenu && rewardsMenu.length > 0) {
+        dropdownBox.classList.remove('hidden');
+        manualBox.classList.add('hidden');
+        select.innerHTML = rewardsMenu.map((r, idx) =>
+          `<option value="${idx}">${r.name} (${r.cost} pts)</option>`
+        ).join('');
+        onRewardSelectChange();
+      } else {
+        dropdownBox.classList.add('hidden');
+        manualBox.classList.remove('hidden');
+      }
+    }
+
+    function onRewardSelectChange() {
+      const idx = Number(document.getElementById('reward-select').value);
+      const reward = rewardsMenu[idx];
+      if (!reward) return;
+
+      const descBox = document.getElementById('reward-desc-box');
+      const btn = document.getElementById('redeem-dropdown-btn');
+      const canAfford = knownBalance === null || knownBalance >= reward.cost;
+
+      descBox.innerHTML = `<strong>${reward.name}</strong> &bull; <strong>${reward.cost} pts</strong>` +
+        (reward.desc ? `<div style="margin-top:4px;color:#5f6368;">${reward.desc}</div>` : '') +
+        (!canAfford ? `<div style="margin-top:6px;color:#c5221f;font-weight:600;">You need ${reward.cost - knownBalance} more point(s) for this reward.</div>` : '');
+
+      btn.disabled = !canAfford;
+      btn.innerText = canAfford ? `Request "${reward.name}" (${reward.cost} pts)` : `Insufficient Points (${reward.cost} pts)`;
     }
 
     function renderPortal() {
       document.getElementById('portal-class-label').innerText = classTitle.toUpperCase();
       document.getElementById('student-id-display').innerText = `ID: ${activeStudentId}`;
+
+      const balBox = document.getElementById('balance-pill-box');
+      if (knownBalance !== null && !isNaN(knownBalance)) {
+        balBox.classList.remove('hidden');
+        document.getElementById('student-balance').innerText = `${knownBalance} pts`;
+      } else {
+        balBox.classList.add('hidden');
+      }
 
       const histContainer = document.getElementById('history-list');
       histContainer.innerHTML = sessionRequests.length ? sessionRequests.map(tx => `
@@ -399,7 +486,27 @@
       });
     }
 
-    async function submitRedemption() {
+    async function submitDropdownRedemption() {
+      const idx = Number(document.getElementById('reward-select').value);
+      const reward = rewardsMenu[idx];
+      if (!reward) return;
+
+      if (!confirm(`Request "${reward.name}" for ${reward.cost} points?`)) return;
+      try {
+        await postToTeacherBridge('Redeem', reward.name, reward.cost);
+        sessionRequests.unshift({
+          time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          label: `Redeem: ${reward.name}`,
+          points: -Math.abs(reward.cost)
+        });
+        renderPortal();
+        showToast('Redemption request sent to your teacher!');
+      } catch (e) {
+        showToast(e.message);
+      }
+    }
+
+    async function submitManualRedemption() {
       const itemName = document.getElementById('redeem-item').value.trim();
       const cost = Math.abs(Number(document.getElementById('redeem-cost').value));
       if (!itemName || !cost) return showToast('Enter both the reward name and point cost.');
@@ -450,6 +557,7 @@
     function logout() {
       activeStudentId = '';
       activePin = '';
+      knownBalance = null;
       sessionRequests = [];
       document.getElementById('portal-view').classList.add('hidden');
       document.getElementById('claim-pin-view').classList.add('hidden');
