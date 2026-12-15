@@ -314,13 +314,11 @@
     const formActionUrl = params.get('fa');
     const encodedMap = params.get('em');
     const encodedRewards = params.get('rw');
+    const encodedBalances = params.get('bm');
     const magicSid = params.get('sid');
     const magicPin = params.get('pin');
     const magicStatus = params.get('st') || 'Starter';
     const magicBal = params.get('bal');
-
-    let entryMap = {};
-    let rewardsMenu = [];
 
     function decodeBase64Json(str, fallback) {
       if (!str) return fallback;
@@ -331,8 +329,9 @@
       }
     }
 
-    entryMap = decodeBase64Json(encodedMap, {});
-    rewardsMenu = decodeBase64Json(encodedRewards, []);
+    const entryMap = decodeBase64Json(encodedMap, {});
+    const rewardsMenu = decodeBase64Json(encodedRewards, []);
+    const balanceMap = decodeBase64Json(encodedBalances, {});
 
     let activeStudentId = '';
     let activePin = '';
@@ -346,7 +345,7 @@
       }
 
       if (magicSid && magicPin) {
-        const cleanUrl = `${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl)}&em=${encodeURIComponent(encodedMap || '')}&rw=${encodeURIComponent(encodedRewards || '')}`;
+        const cleanUrl = `${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl)}&em=${encodeURIComponent(encodedMap || '')}&rw=${encodeURIComponent(encodedRewards || '')}&bm=${encodeURIComponent(encodedBalances || '')}`;
         window.history.replaceState({}, document.title, cleanUrl);
         knownBalance = magicBal !== null && magicBal !== '' ? Number(magicBal) : 0;
         authenticateStudent(magicSid.trim(), magicPin.trim(), magicStatus);
@@ -356,8 +355,14 @@
     function studentLogin() {
       const sid = document.getElementById('student-id-input').value.trim();
       const pin = document.getElementById('student-pin-input').value.trim();
-      knownBalance = null;
-      authenticateStudent(sid, pin, 'Claimed');
+
+      if (sid && Object.prototype.hasOwnProperty.call(balanceMap, sid)) {
+        knownBalance = Number(balanceMap[sid].b) || 0;
+        authenticateStudent(sid, pin, balanceMap[sid].s || 'Claimed');
+      } else {
+        knownBalance = null;
+        authenticateStudent(sid, pin, 'Claimed');
+      }
     }
 
     function authenticateStudent(sid, pin, status) {
@@ -391,6 +396,7 @@
       try {
         await postToTeacherBridge('ChangePin', p1, 0);
         activePin = p1;
+        if (balanceMap[activeStudentId]) balanceMap[activeStudentId].s = 'Claimed';
         showToast('Personal 5-digit PIN saved!');
         document.getElementById('claim-pin-view').classList.add('hidden');
         openStudentPortal();
@@ -451,10 +457,10 @@
       const balSub = document.getElementById('balance-subtext');
       if (knownBalance !== null && !isNaN(knownBalance)) {
         balNum.innerText = `${knownBalance} pts`;
-        balSub.innerText = 'From Magic Link';
+        balSub.innerText = 'Current Balance';
       } else {
         balNum.innerText = 'Active';
-        balSub.innerText = 'Use Magic Link for exact pts';
+        balSub.innerText = 'Verified by Teacher';
       }
 
       const histContainer = document.getElementById('history-list');
