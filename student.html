@@ -11,10 +11,11 @@
     :root {
       --blue: #4285F4;
       --blue-dark: #1a73e8;
+      --blue-hover: #1557b0;
+      --blue-tint: #e8f0fe;
       --yellow: #FBBC05;
       --green: #34A853;
-      --green-dark: #1e8e3e;
-      --bg: #f4f8f5;
+      --bg: #f4f7fc;
       --surface: #ffffff;
       --border: #dadce0;
       --text: #202124;
@@ -41,9 +42,9 @@
     .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 8px;
-      background: linear-gradient(135deg, var(--green) 0%, var(--green-dark) 100%);
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 2px 4px rgba(30, 142, 62, 0.3);
+      box-shadow: 0 2px 4px rgba(26, 115, 232, 0.3);
     }
     .brand-name { font-size: 18px; font-weight: 700; }
     .brand-badge {
@@ -53,7 +54,7 @@
     }
     .role-pill {
       font-size: 11px; font-weight: 700; text-transform: uppercase;
-      background: #e6f4ea; color: #137333; border: 1px solid #ceead6;
+      background: var(--blue-tint); color: var(--blue-dark); border: 1px solid #d2e3fc;
       padding: 3px 9px; border-radius: 999px;
     }
 
@@ -66,7 +67,7 @@
     .main-wrapper { width: 100%; max-width: 680px; margin: 24px auto; padding: 0 16px; flex: 1; }
 
     .hero-banner {
-      background: linear-gradient(135deg, #34A853 0%, #1e8e3e 100%);
+      background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
       color: white; border-radius: 12px; padding: 22px 24px; margin-bottom: 18px;
       box-shadow: var(--shadow-sm); display: flex; justify-content: space-between; align-items: center; gap: 16px;
     }
@@ -81,18 +82,19 @@
 
     .balance-pill {
       text-align: center; background: rgba(255, 255, 255, 0.22);
-      border: 1px solid rgba(255, 255, 255, 0.35); padding: 12px 18px; border-radius: 12px; min-width: 108px;
+      border: 1px solid rgba(255, 255, 255, 0.35); padding: 12px 18px; border-radius: 12px; min-width: 118px;
     }
-    .balance-label { font-size: 10px; font-weight: 700; text-transform: uppercase; }
-    .balance-num { font-size: 28px; font-weight: 700; line-height: 1.1; margin-top: 2px; }
+    .balance-label { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .balance-num { font-size: 26px; font-weight: 700; line-height: 1.15; margin-top: 3px; }
+    .balance-sub { font-size: 10px; opacity: 0.9; margin-top: 2px; }
 
     .card {
       background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
       padding: 20px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(60,64,67,0.08);
     }
-    .card-accent-green { border-top: 4px solid var(--green); }
-    .card-accent-yellow { border-top: 4px solid var(--yellow); }
     .card-accent-blue { border-top: 4px solid var(--blue); }
+    .card-accent-yellow { border-top: 4px solid var(--yellow); }
+    .card-accent-green { border-top: 4px solid var(--green); }
 
     h2 { margin: 0 0 12px 0; font-size: 17px; font-weight: 700; }
     label {
@@ -105,14 +107,14 @@
       font-size: 14px; margin-bottom: 14px; background: #fff; color: var(--text);
     }
     input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--green-dark); box-shadow: 0 0 0 3px rgba(52, 168, 83, 0.16);
+      outline: none; border-color: var(--blue-dark); box-shadow: 0 0 0 3px rgba(66, 133, 244, 0.16);
     }
 
     .btn {
-      width: 100%; padding: 12px 16px; background: var(--green-dark); color: white;
+      width: 100%; padding: 12px 16px; background: var(--blue-dark); color: white;
       border: none; border-radius: 8px; font-weight: 600; font-size: 14px; cursor: pointer;
     }
-    .btn:hover:not(:disabled) { background: #137333; }
+    .btn:hover:not(:disabled) { background: var(--blue-hover); }
     .btn:disabled { background: #dadce0; color: #80868b; cursor: not-allowed; }
 
     .btn-secondary {
@@ -135,7 +137,7 @@
       flex: 1; padding: 10px 12px; border: none; background: transparent; border-radius: 7px;
       font-weight: 600; color: var(--muted); cursor: pointer; font-size: 13px;
     }
-    .nav-btn.active { background: #e6f4ea; color: #137333; }
+    .nav-btn.active { background: var(--blue-tint); color: var(--blue-dark); }
 
     .hist-item {
       display: flex; justify-content: space-between; align-items: center; gap: 12px;
@@ -152,7 +154,7 @@
       border-top: 1px solid var(--border); background: var(--surface);
       padding: 18px 16px; text-align: center; font-size: 12px; color: var(--muted); margin-top: auto;
     }
-    footer a { color: var(--green-dark); text-decoration: none; font-weight: 500; }
+    footer a { color: var(--blue-dark); text-decoration: none; font-weight: 500; }
 
     .toast {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
@@ -195,10 +197,10 @@
         </div>
       </div>
 
-      <div class="card card-accent-green">
+      <div class="card card-accent-blue">
         <h2>🎓 Sign In With Your Student ID &amp; PIN</h2>
         <label for="student-id-input">Your Student ID (From Your Teacher)</label>
-        <input type="text" id="student-id-input" placeholder="e.g., STU-101">
+        <input type="text" id="student-id-input" placeholder="e.g., 101">
         <label for="student-pin-input">Your 5-Digit PIN</label>
         <input type="password" id="student-pin-input" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="Enter 5-digit PIN">
         <button class="btn" onclick="studentLogin()">Open Student Console</button>
@@ -218,7 +220,7 @@
         </div>
       </div>
 
-      <div class="card card-accent-green">
+      <div class="card card-accent-blue">
         <h2>🔒 Set Your Private 5-Digit PIN</h2>
         <p style="font-size:13px;color:#3c4043;margin-top:0;line-height:1.5;">
           Welcome, <strong id="claim-student-id"></strong>! Choose a new 5-digit PIN to protect your points. Your Magic Link updates automatically for your teacher.
@@ -246,6 +248,7 @@
         <div id="balance-pill-box" class="balance-pill">
           <div class="balance-label">My Balance</div>
           <div id="student-balance" class="balance-num">--</div>
+          <div id="balance-subtext" class="balance-sub"></div>
         </div>
       </div>
 
@@ -345,7 +348,7 @@
       if (magicSid && magicPin) {
         const cleanUrl = `${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl)}&em=${encodeURIComponent(encodedMap || '')}&rw=${encodeURIComponent(encodedRewards || '')}`;
         window.history.replaceState({}, document.title, cleanUrl);
-        knownBalance = magicBal !== null ? Number(magicBal) : null;
+        knownBalance = magicBal !== null && magicBal !== '' ? Number(magicBal) : 0;
         authenticateStudent(magicSid.trim(), magicPin.trim(), magicStatus);
       }
     };
@@ -444,12 +447,14 @@
       document.getElementById('portal-class-label').innerText = classTitle.toUpperCase();
       document.getElementById('student-id-display').innerText = `ID: ${activeStudentId}`;
 
-      const balBox = document.getElementById('balance-pill-box');
+      const balNum = document.getElementById('student-balance');
+      const balSub = document.getElementById('balance-subtext');
       if (knownBalance !== null && !isNaN(knownBalance)) {
-        balBox.classList.remove('hidden');
-        document.getElementById('student-balance').innerText = `${knownBalance} pts`;
+        balNum.innerText = `${knownBalance} pts`;
+        balSub.innerText = 'From Magic Link';
       } else {
-        balBox.classList.add('hidden');
+        balNum.innerText = 'Active';
+        balSub.innerText = 'Use Magic Link for exact pts';
       }
 
       const histContainer = document.getElementById('history-list');
