@@ -15,6 +15,7 @@
       --blue-tint: #e8f0fe;
       --yellow: #FBBC05;
       --green: #34A853;
+      --green-dark: #137333;
       --bg: #f4f7fc;
       --surface: #ffffff;
       --border: #dadce0;
@@ -95,6 +96,28 @@
     .card-accent-blue { border-top: 4px solid var(--blue); }
     .card-accent-yellow { border-top: 4px solid var(--yellow); }
     .card-accent-green { border-top: 4px solid var(--green); }
+
+    .magic-banner {
+      background: #e6f4ea; border: 1px solid #ceead6; border-left: 4px solid var(--green-dark);
+      border-radius: 10px; padding: 16px 18px; margin-bottom: 16px;
+    }
+    .magic-banner-title { font-size: 14px; font-weight: 700; color: var(--green-dark); margin: 0 0 6px 0; }
+    .magic-banner-text { font-size: 13px; color: #202124; margin: 0 0 12px 0; line-height: 1.45; }
+    .magic-url-box {
+      width: 100%; padding: 8px 10px; font-size: 12px; font-family: monospace;
+      background: #ffffff; border: 1px solid #ceead6; border-radius: 6px;
+      color: #3c4043; margin-bottom: 10px;
+    }
+    .magic-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-copy-magic {
+      padding: 9px 14px; background: var(--green-dark); color: #ffffff;
+      border: none; border-radius: 7px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn-copy-magic:hover { background: #0d652d; }
+    .btn-dismiss-magic {
+      padding: 9px 12px; background: transparent; color: #3c4043;
+      border: 1px solid #bdc1c6; border-radius: 7px; font-size: 12px; font-weight: 500; cursor: pointer;
+    }
 
     h2 { margin: 0 0 12px 0; font-size: 17px; font-weight: 700; }
     label {
@@ -223,7 +246,7 @@
       <div class="card card-accent-blue">
         <h2>🔒 Set Your Private 5-Digit PIN</h2>
         <p style="font-size:13px;color:#3c4043;margin-top:0;line-height:1.5;">
-          Welcome, <strong id="claim-student-id"></strong>! Choose a new 5-digit PIN to protect your points. Your Magic Link updates automatically for your teacher.
+          Welcome, <strong id="claim-student-id"></strong>! Choose a new 5-digit PIN to protect your points. You will receive an updated Magic Link right after saving.
         </p>
         <label for="new-pin-1">New 5-Digit PIN</label>
         <input type="password" id="new-pin-1" maxlength="5" inputmode="numeric" pattern="[0-9]*" placeholder="5 digits (e.g., 48291)">
@@ -249,6 +272,19 @@
           <div class="balance-label">My Balance</div>
           <div id="student-balance" class="balance-num">--</div>
           <div id="balance-subtext" class="balance-sub"></div>
+        </div>
+      </div>
+
+      <!-- POST-PIN CLAIM UPDATED MAGIC LINK BANNER -->
+      <div id="updated-magic-banner" class="magic-banner hidden">
+        <div class="magic-banner-title">🔖 Save Your Updated Magic Link</div>
+        <p class="magic-banner-text">
+          Your old starter link will no longer work. Copy your new Magic Link below—or press <strong>Ctrl+D</strong> (<strong>Cmd+D</strong> on Mac) right now to bookmark this page with your new PIN.
+        </p>
+        <input type="text" id="updated-magic-url-input" class="magic-url-box" readonly onclick="this.select()">
+        <div class="magic-actions">
+          <button class="btn-copy-magic" onclick="copyUpdatedMagicLink()">📋 Copy Updated Magic Link</button>
+          <button class="btn-dismiss-magic" onclick="dismissMagicBanner()">Done</button>
         </div>
       </div>
 
@@ -383,6 +419,11 @@
       }
     }
 
+    function buildUpdatedMagicUrl(sid, newPin, bal) {
+      const base = `${window.location.origin}${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl || '')}&em=${encodeURIComponent(encodedMap || '')}&rw=${encodeURIComponent(encodedRewards || '')}&bm=${encodeURIComponent(encodedBalances || '')}`;
+      return `${base}&sid=${encodeURIComponent(sid)}&pin=${encodeURIComponent(newPin)}&st=Claimed&bal=${encodeURIComponent(String(bal !== null ? bal : 0))}`;
+    }
+
     async function saveClaimedPin() {
       const p1 = document.getElementById('new-pin-1').value.trim();
       const p2 = document.getElementById('new-pin-2').value.trim();
@@ -397,7 +438,14 @@
         await postToTeacherBridge('ChangePin', p1, 0);
         activePin = p1;
         if (balanceMap[activeStudentId]) balanceMap[activeStudentId].s = 'Claimed';
-        showToast('Personal 5-digit PIN saved!');
+
+        // Build updated Magic Link, update address bar for Ctrl+D/Cmd+D bookmarking, and show banner
+        const newMagicUrl = buildUpdatedMagicUrl(activeStudentId, p1, knownBalance);
+        window.history.replaceState({}, document.title, newMagicUrl);
+        document.getElementById('updated-magic-url-input').value = newMagicUrl;
+        document.getElementById('updated-magic-banner').classList.remove('hidden');
+
+        showToast('Personal 5-digit PIN saved! Copy or bookmark your new Magic Link.');
         document.getElementById('claim-pin-view').classList.add('hidden');
         openStudentPortal();
       } catch (e) {
@@ -405,6 +453,28 @@
       } finally {
         btn.disabled = false; btn.innerText = 'Save My PIN & Enter Console';
       }
+    }
+
+    function copyUpdatedMagicLink() {
+      const input = document.getElementById('updated-magic-url-input');
+      input.select();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(input.value).then(() => {
+          showToast('Updated Magic Link copied to clipboard!');
+        }).catch(() => {
+          document.execCommand('copy');
+          showToast('Updated Magic Link copied!');
+        });
+      } else {
+        document.execCommand('copy');
+        showToast('Updated Magic Link copied!');
+      }
+    }
+
+    function dismissMagicBanner() {
+      document.getElementById('updated-magic-banner').classList.add('hidden');
+      const cleanUrl = `${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl || '')}&em=${encodeURIComponent(encodedMap || '')}&rw=${encodeURIComponent(encodedRewards || '')}&bm=${encodeURIComponent(encodedBalances || '')}`;
+      window.history.replaceState({}, document.title, cleanUrl);
     }
 
     function openStudentPortal() {
@@ -570,6 +640,7 @@
       activePin = '';
       knownBalance = null;
       sessionRequests = [];
+      dismissMagicBanner();
       document.getElementById('portal-view').classList.add('hidden');
       document.getElementById('claim-pin-view').classList.add('hidden');
       document.getElementById('switch-student-btn').classList.add('hidden');
