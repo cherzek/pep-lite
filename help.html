@@ -10,7 +10,7 @@
   <style>
     :root {
       --blue: #4285F4; --blue-dark: #1a73e8; --green: #34A853; --yellow: #FBBC05;
-      --bg: #f8f9fa; --surface: #ffffff; --border: #dadce0; --text: #202124; --muted: #5f6368;
+      --bg: #f4f7fc; --surface: #ffffff; --border: #dadce0; --text: #202124; --muted: #5f6368;
       --shadow-sm: 0 1px 2px 0 rgba(60,64,67,0.3), 0 1px 3px 1px rgba(60,64,67,0.15);
     }
     * { box-sizing: border-box; font-family: 'Google Sans', 'Roboto', Arial, sans-serif; }
@@ -21,7 +21,7 @@
       background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border); padding: 12px 20px;
     }
-    .header-inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; }
+    .header-inner { max-width: 780px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 12px; }
     .brand-link { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); }
     .brand-icon {
       width: 34px; height: 34px; border-radius: 8px;
@@ -34,7 +34,7 @@
       background: #fef7e0; color: #b06000; border: 1px solid #fde293; padding: 2px 8px; border-radius: 999px;
     }
 
-    .main-wrapper { width: 100%; max-width: 760px; margin: 24px auto; padding: 0 16px; flex: 1; }
+    .main-wrapper { width: 100%; max-width: 780px; margin: 24px auto; padding: 0 16px; flex: 1; }
     .hero-banner {
       background: linear-gradient(135deg, #4285F4 0%, #1a73e8 100%);
       color: white; border-radius: 12px; padding: 24px 28px; margin-bottom: 18px; box-shadow: var(--shadow-sm);
@@ -54,15 +54,15 @@
     h2 { font-size: 18px; margin: 0 0 12px 0; }
     h3 { font-size: 15px; margin: 16px 0 4px 0; color: var(--blue-dark); }
     p, li { font-size: 14px; color: #3c4043; }
-    ol { padding-left: 20px; }
+    ol, ul { padding-left: 20px; }
     li { margin-bottom: 8px; }
     code { background: #f1f3f4; padding: 2px 6px; border-radius: 4px; font-size: 13px; }
+    a { color: var(--blue-dark); text-decoration: none; }
 
     footer {
       border-top: 1px solid var(--border); background: var(--surface);
       padding: 18px 16px; text-align: center; font-size: 12px; color: var(--muted); margin-top: auto;
     }
-    footer a { color: var(--blue-dark); text-decoration: none; font-weight: 500; }
   </style>
 </head>
 <body id="top">
@@ -78,39 +78,47 @@
         <span class="brand-name">Pep Lite</span>
         <span class="brand-badge">by Rally</span>
       </a>
+      <a href="privacy.html" style="font-size:13px;font-weight:500;">Privacy Policy</a>
     </div>
   </header>
 
   <main class="main-wrapper">
     <div class="hero-banner">
       <div class="hero-eyebrow">Educator Documentation</div>
-      <h1 class="hero-title">Quick Start &amp; Privacy Guide</h1>
-      <p class="hero-sub">Zero external databases. Zero web publishing. Your Google Sheet stays strictly Restricted.</p>
+      <h1 class="hero-title">Quick Start &amp; Teacher Guide</h1>
+      <p class="hero-sub">Zero external databases. Zero student emails. Your Google Sheet stays strictly Restricted and unpublished.</p>
     </div>
 
     <div class="card card-blue">
       <h2>3-Step Classroom Setup</h2>
       <ol>
         <li><strong>Initialize Your Sheet:</strong> Open a blank Google Sheet, click the <strong>Pep Lite by Rally</strong> icon in the right-hand Google Workspace side panel, enter your <em>Display Name</em>, <em>Class Name</em>, and <em>Period</em>, and click <strong>Initialize Classroom &amp; Open Console</strong>. Your spreadsheet stays strictly <strong>Restricted</strong> and unpublished.</li>
-        <li><strong>Add Your Roster, PINs &amp; Magic Links:</strong> In the <code>Roster</code> tab, enter each student's <strong>Student ID</strong> (Column A), <strong>First Name</strong> (Column B), and <strong>Last Name</strong> (Column C). Then click <strong>Sync PINs, Balances &amp; Magic Links</strong> in the Pep Lite sidebar to generate 5-digit Starter PINs (Column D) and individualized Magic Links (Column E).</li>
-        <li><strong>Share the Student Console:</strong> Click <strong>Open General Student Console ↗</strong> in the Pep Lite sidebar to share the class sign-in link—or distribute each student's personal <strong>Magic Link</strong> from Column E so they can view their balance, claim a custom 5-digit PIN on first login, and redeem rewards from the dropdown menu.</li>
+        <li><strong>Add Your Roster, PINs &amp; Magic Links:</strong> In the <code>Roster</code> tab, enter each student's <strong>Student ID</strong> (Column A), <strong>First Name</strong> (Column B), and <strong>Last Name</strong> (Column C). Then click <strong>Generate Student PINs &amp; Magic Links</strong> in the Pep Lite sidebar to generate 5-digit Starter PINs (Column D) and individualized Magic Links (Column E).</li>
+        <li><strong>Share the Student Console:</strong> Click <strong>Open General Student Console ↗</strong> in the Pep Lite sidebar to share the class sign-in link—or distribute each student's personal <strong>Magic Link</strong> from Column E so they can see their balance, claim a custom 5-digit PIN on first login, view their redemption history, and request rewards from the dropdown menu.</li>
       </ol>
     </div>
 
     <div class="card card-green">
-      <h2>Frequently Asked Questions</h2>
-      <h3>Is my Google Sheet ever published to the web or shared outside my school?</h3>
-      <p>No. Your spreadsheet remains <strong>Restricted</strong> and completely unpublished at all times. Students never receive access to the spreadsheet—their requests submit silently through an automated form trigger running inside your own Google account.</p>
-
-      <h3>How do Magic Links and first-login custom PINs work?</h3>
-      <p>Each student starts with a 5-digit <code>Starter</code> PIN and an individualized Magic Link in Column E of <code>Roster</code>. On first login, the Student Console prompts them to set a private 5-digit PIN, updating Column D, Column E, and <code>Claimed</code> status automatically.</p>
-
-      <h3>What if a student forgets their custom PIN?</h3>
-      <p>Open the <code>Roster</code> tab, clear the student's old PIN in Column D and status in Column F, and click <strong>Sync PINs, Balances &amp; Magic Links</strong> in the Pep Lite sidebar to issue a fresh 5-digit Starter PIN and Magic Link.</p>
+      <h2>Redemption Vouchers &amp; Student History</h2>
+      <ul>
+        <li><strong>Approval Queue &amp; Fulfillment Tracker:</strong> Incoming student requests appear under <strong>Approval Queue</strong> in the sidebar. Approving a reward redemption logs it to <code>Point_Log</code> and moves it into the collapsible <strong>Approved Redemptions (To Fulfill)</strong> section.</li>
+        <li><strong>Shareable Reward Vouchers (Zero Extra Scopes):</strong> Next to any approved redemption, click <strong>Voucher ↗</strong> to open a locally rendered PNG reward voucher card with the student's name, reward, point cost, date, and <code>REQ-XXXXXX</code> code. Click <strong>Copy Image</strong> to paste it directly into Gmail or Google Classroom, or <strong>Download PNG</strong> to attach or print. Click <strong>Mark Fulfilled</strong> once delivered.</li>
+        <li><strong>Student History &amp; Updated Magic Links:</strong> The Student Console saves submitted requests locally on the student's device (<code>localStorage</code>) and merges the latest <code>Approved</code>, <code>Fulfilled</code>, <code>Denied</code>, and <code>Pending</code> statuses whenever they open a refreshed Magic Link.</li>
+      </ul>
     </div>
 
     <div class="card card-yellow">
-      <h2>Support</h2>
+      <h2>Frequently Asked Questions</h2>
+      <h3>Is my Google Sheet ever published to the web or shared outside my school?</h3>
+      <p>No. Your spreadsheet remains strictly <strong>Restricted</strong> and unpublished at all times. Students never receive access to the spreadsheet—requests submit silently through an automated form trigger running inside your own Google account.</p>
+
+      <h3>How do Magic Links and first-login custom PINs work?</h3>
+      <p>Each student starts with a 5-digit <code>Starter</code> PIN and an individualized Magic Link in Column E of <code>Roster</code>. On first login, the Student Console prompts them to set a private 5-digit PIN, updates Column D–F automatically in your sheet, and shows a one-time <strong>Copy Updated Magic Link</strong> banner so the student can copy or bookmark (<code>Ctrl+D</code> / <code>Cmd+D</code>) their new link.</p>
+
+      <h3>What if a student forgets their custom PIN?</h3>
+      <p>Open the <code>Roster</code> tab, clear the student's old PIN in Column D and status in Column F, and click <strong>Generate Student PINs &amp; Magic Links</strong> in the Pep Lite sidebar to issue a fresh 5-digit Starter PIN and Magic Link.</p>
+
+      <h3>Support</h3>
       <p>For questions or Google Workspace Marketplace support, contact <strong>cherzek@gmail.com</strong> or visit <a href="https://cherzek.github.io" target="_blank" rel="noopener">cherzek.github.io</a>.</p>
     </div>
   </main>
