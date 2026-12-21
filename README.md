@@ -17,7 +17,7 @@
 
 1. **Install the Add-on:** Install **Pep Lite by Rally** from the Google Workspace Marketplace.
 2. **Initialize Your Sheet:** Open a blank Google Sheet and click **Extensions > Pep Lite by Rally > Format Sheet & Get Links**. This generates your `Settings`, `Roster`, `Point_Log`, `Rewards_Menu`, and `Pending_Requests` tabs with live `SUMIFS` balance formulas.
-3. **Add Your Roster:** Enter your students' **Student ID**, **First Name**, **Last Name**, and a **4-digit Student PIN** in Columns A–D of the `Roster` tab (leave Columns E–G untouched—they calculate automatically).
+3. **Add Your Roster:** Enter your students' **Student ID**, **First Name**, **Last Name**, and a **5-digit Student PIN** in Columns A–D of the `Roster` tab (leave Columns E–G untouched—they calculate automatically).
 4. **Share Your Links:**
    * Bookmark the **Teacher Portal Link** on your phone or classroom computer and sign in with your **Teacher PIN** (found in the `Settings` tab).
    * Post the **Student Portal Link** to Google Classroom so students can check balances and redeem rewards.
