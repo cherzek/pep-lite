@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pep Lite — Reward Voucher</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --blue: #4285F4;
+      --blue-dark: #1a73e8;
+      --green: #34A853;
+      --green-dark: #137333;
+      --bg: #f4f7fc;
+      --surface: #ffffff;
+      --border: #dadce0;
+      --text: #202124;
+      --muted: #5f6368;
+      --shadow-md: 0 4px 14px rgba(60,64,67,0.14);
+    }
+
+    * { box-sizing: border-box; font-family: 'Google Sans', 'Roboto', Arial, sans-serif; }
+    body {
+      margin: 0; background: var(--bg); color: var(--text);
+      min-height: 100vh; display: flex; flex-direction: column; align-items: center;
+      padding: 32px 16px;
+    }
+
+    .container {
+      width: 100%; max-width: 720px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 14px;
+      padding: 24px; box-shadow: var(--shadow-md); text-align: center;
+    }
+
+    h1 { margin: 0 0 6px 0; font-size: 20px; color: var(--blue-dark); }
+    p.subtitle { margin: 0 0 20px 0; font-size: 13px; color: var(--muted); }
+
+    .canvas-wrap {
+      width: 100%; overflow: hidden; border-radius: 12px;
+      border: 1px solid var(--border); margin-bottom: 20px; background: #fff;
+    }
+    canvas { display: block; width: 100%; height: auto; }
+
+    .actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button {
+      padding: 11px 20px; border: none; border-radius: 8px;
+      font-size: 14px; font-weight: 600; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--blue-dark); color: #fff; }
+    .btn-primary:hover { background: #1557b0; }
+    .btn-success { background: var(--green-dark); color: #fff; }
+    .btn-success:hover { background: #0d652d; }
+
+    .note {
+      margin-top: 16px; font-size: 12px; color: var(--muted); line-height: 1.5;
+    }
+
+    .toast {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: #202124; color: #fff; padding: 10px 18px; border-radius: 8px;
+      font-size: 13px; font-weight: 500; display: none; box-shadow: var(--shadow-md);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>🎟️ Pep Lite Reward Voucher</h1>
+    <p class="subtitle">Generated locally in your browser. Zero external servers or student emails required.</p>
+
+    <div class="canvas-wrap">
+      <canvas id="voucher-canvas" width="900" height="440"></canvas>
+    </div>
+
+    <div class="actions">
+      <button class="btn-success" onclick="copyVoucherImage()">📋 Copy Image (Paste in Gmail)</button>
+      <button class="btn-primary" onclick="downloadVoucherPng()">📥 Download PNG</button>
+    </div>
+
+    <p class="note">
+      Tip: Click <strong>Copy Image</strong> and press <strong>Ctrl+V</strong> (<strong>Cmd+V</strong> on Mac) directly inside a Gmail draft or Google Classroom comment—or download the PNG to attach or print.
+    </p>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const rawData = params.get('v');
+
+    function decodeVoucher(str) {
+      if (!str) return null;
+      try {
+        return JSON.parse(atob(str.replace(/-/g, '+').replace(/_/g, '/')));
+      } catch (e) {
+        return null;
+      }
+    }
+
+    const voucher = decodeVoucher(rawData) || {
+      code: 'REQ-000000',
+      cls: 'Pep Lite Classroom',
+      student: 'Student',
+      reward: 'Classroom Reward',
+      cost: 15,
+      date: new Date().toLocaleDateString(),
+      teacher: 'Teacher'
+    };
+
+    const canvas = document.getElementById('voucher-canvas');
+    const ctx = canvas.getContext('2d');
+
+    function drawRoundedRect(x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y);
+      ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r);
+      ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h);
+      ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r);
+      ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function renderVoucher() {
+      // Background
+      ctx.fillStyle = '#f4f7fc';
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Card body
+      ctx.save();
+      drawRoundedRect(28, 28, 844, 384, 20);
+      ctx.fillStyle = '#ffffff';
+      ctx.shadowColor = 'rgba(60,64,67,0.16)';
+      ctx.shadowBlur = 18;
+      ctx.shadowOffsetY = 6;
+      ctx.fill();
+      ctx.restore();
+
+      // Top blue banner strip
+      ctx.save();
+      drawRoundedRect(28, 28, 844, 112, 20);
+      ctx.clip();
+      const grad = ctx.createLinearGradient(28, 28, 872, 140);
+      grad.addColorStop(0, '#4285F4');
+      grad.addColorStop(1, '#1a73e8');
+      ctx.fillStyle = grad;
+      ctx.fillRect(28, 28, 844, 112);
+      ctx.restore();
+
+      // Flatten bottom corners of banner
+      ctx.fillStyle = '#1a73e8';
+      ctx.fillRect(28, 120, 844, 20);
+
+      // Header text
+      ctx.fillStyle = 'rgba(255,255,255,0.9)';
+      ctx.font = 'bold 16px "Google Sans", Roboto, Arial, sans-serif';
+      ctx.fillText('PEP LITE BY RALLY  •  OFFICIAL REWARD VOUCHER', 64, 72);
+
+      ctx.fillStyle = '#ffffff';
+      ctx.font = 'bold 30px "Google Sans", Roboto, Arial, sans-serif';
+      ctx.fillText(voucher.cls || 'Classroom Reward', 64, 112);
+
+      // Points pill top-right
+      drawRoundedRect(696, 56, 140, 56, 28);
+      ctx.fillStyle = '#FBBC05';
+      ctx.fill();
+      ctx.fillStyle = '#202124';
+      ctx.font = 'bold 24px "Google Sans", Roboto, Arial, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`${voucher.cost} PTS`, 766, 93);
+      ctx.textAlign = 'left';
+
+      // Main reward title
+      ctx.fillStyle = '#5f6368';
+      ctx.font = 'bold 14px "Google Sans", Roboto, Arial, sans-serif';
+      ctx.fillText('REWARD REDEEMED', 64, 186);
+
+      ctx.fillStyle = '#202124';
+      ctx.font = 'bold 38px "Google Sans", Roboto, Arial, sans-serif';
+      ctx.fillText(voucher.reward || 'Reward', 64, 232);
+
+      // Awarded to
+      ctx.fillStyle = '#5f6368';
+      ctx.font = 'bold 14px "Google Sans", Roboto, Arial, sans-serif';
+      ctx.fillText('AWARDED TO', 64, 286);
+
+      ctx.fillStyle = '#1a73e8';
+      ctx.font = 'bold 26px "Google Sans", Roboto, Arial, sans-serif';
+      ctx.fillText(voucher.student || 'Student', 64, 320);
+
+      // Divider line
+      ctx.setLineDash([8, 8]);
+      ctx.strokeStyle = '#dadce0';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(64, 344);
+      ctx.lineTo(836, 344);
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Footer metadata
+      ctx.fillStyle = '#5f6368';
+      ctx.font = 'bold 13px "Google Sans", Roboto, Arial, sans-serif';
+      ctx.fillText(`APPROVED BY: ${voucher.teacher || 'Teacher'}`, 64, 380);
+      ctx.fillText(`DATE: ${voucher.date || ''}`, 360, 380);
+
+      ctx.fillStyle = '#137333';
+      ctx.font = 'bold 15px monospace';
+      ctx.textAlign = 'right';
+      ctx.fillText(`CODE: ${voucher.code || 'REQ-000000'}`, 836, 380);
+      ctx.textAlign = 'left';
+    }
+
+    function downloadVoucherPng() {
+      const link = document.createElement('a');
+      link.download = `PepLite_Voucher_${(voucher.code || 'reward').replace(/[^a-zA-Z0-9_-]/g, '')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Voucher PNG downloaded!');
+    }
+
+    function copyVoucherImage() {
+      if (!navigator.clipboard || !window.ClipboardItem) {
+        return showToast('Copy Image not supported in this browser—use Download PNG instead.');
+      }
+      canvas.toBlob(blob => {
+        if (!blob) return showToast('Could not generate image.');
+        navigator.clipboard.write([new ClipboardItem({ 'image/png': blob })])
+          .then(() => showToast('Voucher copied! Paste it into Gmail with Ctrl+V / Cmd+V.'))
+          .catch(() => showToast('Copy blocked by browser—use Download PNG instead.'));
+      }, 'image/png');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.innerText = msg;
+      t.style.display = 'block';
+      setTimeout(() => t.style.display = 'none', 3500);
+    }
+
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(renderVoucher);
+    } else {
+      renderVoucher();
+    }
+  </script>
+</body>
+</html>
