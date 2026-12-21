@@ -9,7 +9,7 @@
 * **Teacher-Owned Data:** All student rosters, point logs, and reward menus remain exclusively inside your own Google Sheet.
 * **Built for Co-Teaching:** Multiple educators can award points simultaneously from phones, tablets, or laptops using a shared **Teacher PIN**.
 * **Zero Student OAuth Friction:** Students sign in using their **Roster Name + 4-digit PIN** rather than Google OAuth credentials, avoiding district login blocks.
-* **Student Store & Self-Claims:** Students browse available classroom rewards, redeem earned points, submit self-claims for positive contributions, and view their activity alongside a privacy-safe Top 5 leaderboard.
+* **Student Store & Self-Claims:** Students browse available classroom rewards, redeem earned points, and submit self-claims for positive contributions.
 
 ---
 
