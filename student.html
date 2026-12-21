@@ -172,6 +172,18 @@
       background: #fef7e0; color: #b06000; border: 1px solid #fde293;
       padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; margin-left: 6px;
     }
+    .pill-approved {
+      background: #e6f4ea; color: #137333; border: 1px solid #ceead6;
+      padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; margin-left: 6px;
+    }
+    .pill-fulfilled {
+      background: #e8f0fe; color: #1a73e8; border: 1px solid #d2e3fc;
+      padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; margin-left: 6px;
+    }
+    .pill-denied {
+      background: #fce8e6; color: #c5221f; border: 1px solid #fad2cf;
+      padding: 2px 7px; border-radius: 999px; font-weight: 700; font-size: 10px; margin-left: 6px;
+    }
 
     footer {
       border-top: 1px solid var(--border); background: var(--surface);
@@ -291,7 +303,7 @@
       <div class="nav-tabs">
         <button class="nav-btn active" onclick="switchView('store', this)">🎁 Redeem Reward</button>
         <button class="nav-btn" onclick="switchView('claim', this)">🙋 Request Points</button>
-        <button class="nav-btn" onclick="switchView('history', this)">📜 Session Log</button>
+        <button class="nav-btn" onclick="switchView('history', this)">📜 History</button>
       </div>
 
       <div id="view-store" class="card card-accent-yellow">
@@ -330,9 +342,9 @@
       </div>
 
       <div id="view-history" class="card card-accent-blue hidden">
-        <h2>📜 Submitted Requests (This Session)</h2>
+        <h2>📜 My Requests &amp; Redemption History</h2>
         <p style="font-size:12px;color:#5f6368;margin-top:0;">
-          All requests are verified against your 5-digit PIN and sent straight to your teacher's Approval Queue.
+          Saved on this device and updated whenever you open a refreshed Magic Link from your teacher.
         </p>
         <div id="history-list"></div>
       </div>
@@ -351,6 +363,7 @@
     const encodedMap = params.get('em');
     const encodedRewards = params.get('rw');
     const encodedBalances = params.get('bm');
+    const encodedRd = params.get('rd');
     const magicSid = params.get('sid');
     const magicPin = params.get('pin');
     const magicStatus = params.get('st') || 'Starter';
@@ -368,6 +381,7 @@
     const entryMap = decodeBase64Json(encodedMap, {});
     const rewardsMenu = decodeBase64Json(encodedRewards, []);
     const balanceMap = decodeBase64Json(encodedBalances, {});
+    const recentDecisions = decodeBase64Json(encodedRd, []);
 
     let activeStudentId = '';
     let activePin = '';
@@ -387,6 +401,59 @@
         authenticateStudent(magicSid.trim(), magicPin.trim(), magicStatus);
       }
     };
+
+    function getHistoryKey() {
+      return `pep_hist_${classTitle}_${activeStudentId}`;
+    }
+
+    function saveHistory() {
+      try {
+        localStorage.setItem(getHistoryKey(), JSON.stringify(sessionRequests.slice(0, 20)));
+      } catch (e) {}
+    }
+
+    function loadAndMergeHistory() {
+      let saved = [];
+      try {
+        saved = JSON.parse(localStorage.getItem(getHistoryKey()) || '[]');
+      } catch (e) { saved = []; }
+
+      const statusMap = { A: 'Approved', F: 'Fulfilled', D: 'Denied', P: 'Pending' };
+      const merged = Array.isArray(saved) ? [...saved] : [];
+
+      if (Array.isArray(recentDecisions)) {
+        recentDecisions.forEach(item => {
+          const statusLabel = statusMap[item.s] || 'Pending';
+          const existingIdx = merged.findIndex(m =>
+            (item.c && m.code === item.c) || (m.label === item.r && Number(m.points) === Number(item.p))
+          );
+          if (existingIdx !== -1) {
+            merged[existingIdx].status = statusLabel;
+            merged[existingIdx].code = item.c || merged[existingIdx].code;
+            if (item.d) merged[existingIdx].time = item.d;
+          } else {
+            merged.unshift({
+              code: item.c || '',
+              time: item.d || '',
+              label: item.r || '',
+              points: Number(item.p) || 0,
+              status: statusLabel
+            });
+          }
+        });
+      }
+
+      sessionRequests = merged.slice(0, 20);
+      saveHistory();
+    }
+
+    function getStatusPillHtml(status) {
+      const s = String(status || 'Pending');
+      if (s === 'Approved') return '<span class="pill-approved">Approved</span>';
+      if (s === 'Fulfilled') return '<span class="pill-fulfilled">Fulfilled</span>';
+      if (s === 'Denied') return '<span class="pill-denied">Denied</span>';
+      return '<span class="pill-pending">Pending</span>';
+    }
 
     function studentLogin() {
       const sid = document.getElementById('student-id-input').value.trim();
@@ -421,7 +488,7 @@
 
     function buildUpdatedMagicUrl(sid, newPin, bal) {
       const base = `${window.location.origin}${window.location.pathname}?cls=${encodeURIComponent(classTitle)}&fa=${encodeURIComponent(formActionUrl || '')}&em=${encodeURIComponent(encodedMap || '')}&rw=${encodeURIComponent(encodedRewards || '')}&bm=${encodeURIComponent(encodedBalances || '')}`;
-      return `${base}&sid=${encodeURIComponent(sid)}&pin=${encodeURIComponent(newPin)}&st=Claimed&bal=${encodeURIComponent(String(bal !== null ? bal : 0))}`;
+      return `${base}&sid=${encodeURIComponent(sid)}&pin=${encodeURIComponent(newPin)}&st=Claimed&bal=${encodeURIComponent(String(bal !== null ? bal : 0))}&rd=${encodeURIComponent(encodedRd || '')}`;
     }
 
     async function saveClaimedPin() {
@@ -439,7 +506,6 @@
         activePin = p1;
         if (balanceMap[activeStudentId]) balanceMap[activeStudentId].s = 'Claimed';
 
-        // Build updated Magic Link, update address bar for Ctrl+D/Cmd+D bookmarking, and show banner
         const newMagicUrl = buildUpdatedMagicUrl(activeStudentId, p1, knownBalance);
         window.history.replaceState({}, document.title, newMagicUrl);
         document.getElementById('updated-magic-url-input').value = newMagicUrl;
@@ -480,6 +546,7 @@
     function openStudentPortal() {
       document.getElementById('claim-pin-view').classList.add('hidden');
       document.getElementById('portal-view').classList.remove('hidden');
+      loadAndMergeHistory();
       populateRewardsDropdown();
       renderPortal();
     }
@@ -537,14 +604,14 @@
       histContainer.innerHTML = sessionRequests.length ? sessionRequests.map(tx => `
         <div class="hist-item">
           <div>
-            <div style="font-size:13px;font-weight:600;">${tx.label}<span class="pill-pending">Sent</span></div>
-            <div style="font-size:11px;color:#5f6368;margin-top:2px;">${tx.time}</div>
+            <div style="font-size:13px;font-weight:600;">${tx.label}${getStatusPillHtml(tx.status)}</div>
+            <div style="font-size:11px;color:#5f6368;margin-top:2px;">${tx.time}${tx.code ? ' • ' + tx.code : ''}</div>
           </div>
-          <div style="font-weight:700;font-size:14px;color:${tx.points >= 0 ? '#137333' : '#b06000'};">
-            ${tx.points >= 0 ? '+' : ''}${tx.points} pts
+          <div style="font-weight:700;font-size:14px;color:${Number(tx.points) >= 0 ? '#137333' : '#b06000'};">
+            ${Number(tx.points) >= 0 ? '+' : ''}${tx.points} pts
           </div>
         </div>
-      `).join('') : '<p style="color:#5f6368;font-size:13px;">No requests submitted in this session yet.</p>';
+      `).join('') : '<p style="color:#5f6368;font-size:13px;">No requests or redemptions logged yet.</p>';
     }
 
     async function postToTeacherBridge(type, details, points) {
@@ -576,10 +643,13 @@
       try {
         await postToTeacherBridge('Redeem', reward.name, reward.cost);
         sessionRequests.unshift({
+          code: '',
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           label: `Redeem: ${reward.name}`,
-          points: -Math.abs(reward.cost)
+          points: -Math.abs(reward.cost),
+          status: 'Pending'
         });
+        saveHistory();
         renderPortal();
         showToast('Redemption request sent to your teacher!');
       } catch (e) {
@@ -595,10 +665,13 @@
       try {
         await postToTeacherBridge('Redeem', itemName, cost);
         sessionRequests.unshift({
+          code: '',
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           label: `Redeem: ${itemName}`,
-          points: -cost
+          points: -cost,
+          status: 'Pending'
         });
+        saveHistory();
         document.getElementById('redeem-item').value = '';
         document.getElementById('redeem-cost').value = '';
         renderPortal();
@@ -617,10 +690,13 @@
       try {
         await postToTeacherBridge('Claim', details, Number(pts));
         sessionRequests.unshift({
+          code: '',
           time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
           label: details,
-          points: Number(pts)
+          points: Number(pts),
+          status: 'Pending'
         });
+        saveHistory();
         document.getElementById('claim-note').value = '';
         renderPortal();
         showToast('Point request sent to your teacher!');
